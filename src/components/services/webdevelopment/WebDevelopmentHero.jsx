@@ -1,0 +1,273 @@
+
+import { Link } from "react-router-dom";
+
+import webDevelopmentHero from "../../../assets/images/services/web-development-hero.png";
+
+function WebDevelopmentHero() {
+  return (
+    <>
+      <section className="webdev-hero">
+        <div className="webdev-hero-container">
+
+          {/* LEFT CONTENT */}
+          <div className="webdev-hero-content">
+
+            <h1>
+              <span>Customized Web Development</span>
+              <br />
+              to Elevate Your Brand
+            </h1>
+
+            <p>
+              We craft tailored web development strategies that deliver
+              measurable results. From designing user-friendly websites
+              and optimizing performance to creating engaging interfaces
+              and ensuring scalability, we help our business stand out
+              and thrive in today’s competitive digital landscape.
+            </p>
+
+            <Link to="/contact" className="webdev-hero-btn">
+              Request a free website audit.
+            </Link>
+
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className="webdev-hero-visual">
+
+            <img
+              src={webDevelopmentHero}
+              alt="Web development specialist working on a laptop"
+              className="webdev-main-image"
+            />
+
+            {/* FLOATING LABELS */}
+            <div className="webdev-label api-label">
+              API Integration
+            </div>
+
+            <div className="webdev-label frontend-label">
+              Frontend development
+            </div>
+
+            <div className="webdev-label backend-label">
+              Backend Development
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <style>{`
+        /* MAIN HERO */
+        .webdev-hero {
+          width: 100%;
+          min-height: 620px;
+          background: #000;
+          color: #fff;
+          padding: 70px 4.5% 85px;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+
+        .webdev-hero-container {
+          max-width: 1320px;
+          width: 100%;
+          min-height: 465px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr;
+          align-items: center;
+          gap: 45px;
+        }
+
+        /* LEFT CONTENT */
+        .webdev-hero-content {
+          width: 100%;
+          max-width: 650px;
+        }
+
+        .webdev-hero-content h1 {
+          color: #fff;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(36px, 3.5vw, 48px);
+          font-weight: 400;
+          line-height: 1.28;
+          margin: 0 0 22px;
+        }
+
+        .webdev-hero-content h1 span {
+          color: #8062f5;
+        }
+
+        .webdev-hero-content p {
+          color: #aaa;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 1.65;
+          margin: 0 0 40px;
+          max-width: 630px;
+        }
+
+        /* CTA BUTTON */
+        .webdev-hero-btn {
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 55px;
+          padding: 0 32px;
+          border-radius: 50px;
+          background: linear-gradient(100deg, #5835ed, #8055ff);
+          color: #fff !important;
+          -webkit-text-fill-color: #fff;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 16px;
+          font-weight: 500;
+          text-decoration: none !important;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .webdev-hero-btn:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(112, 76, 255, 0.35);
+        }
+
+        /* RIGHT VISUAL */
+        .webdev-hero-visual {
+          position: relative;
+          width: 100%;
+          max-width: 560px;
+          height: 440px;
+          margin: 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .webdev-main-image {
+          display: block;
+          width: 100%;
+          max-width: 470px;
+          height: 420px;
+          object-fit: contain;
+          position: relative;
+          z-index: 1;
+        }
+
+        /* FLOATING LABELS */
+        .webdev-label {
+          position: absolute;
+          z-index: 2;
+          background: #b96e48;
+          color: #fff;
+          border-radius: 30px;
+          padding: 10px 15px;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          white-space: nowrap;
+        }
+
+        .api-label {
+          top: 36%;
+          left: -2%;
+        }
+
+        .frontend-label {
+          top: 24%;
+          right: 0;
+        }
+
+        .backend-label {
+          bottom: 13%;
+          right: -3%;
+        }
+
+        /* TABLET */
+        @media (max-width: 992px) {
+          .webdev-hero {
+            padding: 60px 5% 75px;
+          }
+
+          .webdev-hero-container {
+            grid-template-columns: 1fr;
+            gap: 35px;
+          }
+
+          .webdev-hero-content {
+            max-width: 750px;
+          }
+
+          .webdev-hero-visual {
+            max-width: 550px;
+            height: 420px;
+          }
+
+          .webdev-hero-content h1 {
+            font-size: 42px;
+          }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+          .webdev-hero {
+            padding: 45px 6% 60px;
+          }
+
+          .webdev-hero-container {
+            gap: 25px;
+          }
+
+          .webdev-hero-content h1 {
+            font-size: 32px;
+            line-height: 1.3;
+          }
+
+          .webdev-hero-content p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+          }
+
+          .webdev-hero-btn {
+            min-height: 49px;
+            padding: 0 22px;
+            font-size: 14px;
+          }
+
+          .webdev-hero-visual {
+            height: 320px;
+            max-width: 100%;
+          }
+
+          .webdev-main-image {
+            height: 310px;
+            max-width: 100%;
+          }
+
+          .webdev-label {
+            font-size: 10px;
+            padding: 7px 10px;
+          }
+
+          .api-label {
+            left: 0;
+          }
+
+          .frontend-label {
+            right: 0;
+          }
+
+          .backend-label {
+            right: 0;
+            bottom: 8%;
+          }
+        }
+      `}</style>
+    </>
+  );
+}
+
+export default WebDevelopmentHero;
