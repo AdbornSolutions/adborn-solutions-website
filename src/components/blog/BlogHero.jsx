@@ -104,6 +104,7 @@ function BlogHero() {
       `}</style>
     </section>
   );
+  
 }
 
 export default BlogHero;

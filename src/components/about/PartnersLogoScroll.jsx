@@ -23,7 +23,7 @@ const PartnersLogoScroll = () => {
     },
     {
       src: artiAgenciesLogo,
-      alt: "Arti Agencies",
+      alt: "arti Agencies",
     },
     {
       src: keautyLogo,
