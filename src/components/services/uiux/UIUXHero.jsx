@@ -20,17 +20,19 @@ function UIUXHero() {
     keauty,
     chandrika,
     hackers,
-    humThreads,
-    chandrika,
   ];
 
   return (
     <section className="uiux-hero">
+
       <div className="uiux-hero-container">
 
         {/* LEFT CONTENT */}
         <div className="uiux-hero-content">
-          <span className="uiux-eyebrow">Design</span>
+
+          <span className="uiux-eyebrow">
+            Design
+          </span>
 
           <h1>
             Beyond Aesthetics | Built to Drive
@@ -40,7 +42,9 @@ function UIUXHero() {
 
           <div className="uiux-subscription">
             With one simple{" "}
-            <a href="#subscription">Subscription</a>
+            <a href="#subscription">
+              Subscription
+            </a>
           </div>
 
           <p className="uiux-description">
@@ -49,6 +53,7 @@ function UIUXHero() {
           </p>
 
           <div className="uiux-hero-bottom">
+
             <Link to="/contact" className="uiux-audit-button">
               Get a free audit
             </Link>
@@ -58,70 +63,65 @@ function UIUXHero() {
               experiences—87% saw measurable growth in engagement and
               conversions in only 60 days.
             </p>
+
           </div>
         </div>
 
-        {/* RIGHT CHARACTER IMAGE */}
+        {/* RIGHT IMAGE - COMPLETE IMAGE WITH LABELS */}
         <div className="uiux-hero-visual">
-          <div className="uiux-image-wrap">
-            <img
-              src={uiuxHero}
-              alt="UI UX Designer"
-            />
-          </div>
 
-          {/* FLOATING LABELS */}
-          <div className="uiux-label uiux-label-wireframe">
-            Wireframing
-          </div>
+          <img
+            src={uiuxHero}
+            alt="UI UX Designer working on wireframing, UI designing, UX designing and prototype"
+            className="uiux-character-image"
+          />
 
-          <div className="uiux-label uiux-label-design">
-            UI Designing
-          </div>
-
-          <div className="uiux-label uiux-label-ux">
-            UX designing
-          </div>
-
-          <div className="uiux-label uiux-label-prototype">
-            Prototype
-          </div>
         </div>
+
       </div>
 
       {/* CLIENT LOGOS */}
       <div className="uiux-client-marquee">
+
         <div className="uiux-logo-track">
+
           {[...logos, ...logos].map((logo, index) => (
             <div className="uiux-logo-item" key={index}>
               <img src={logo} alt="Client brand" />
             </div>
           ))}
+
         </div>
+
       </div>
 
       <style>{`
 
+        /* MAIN HERO */
+
         .uiux-hero {
           width: 100%;
-          min-height: 750px;
+          min-height: 780px;
           background: #000;
           color: #fff;
-          overflow: hidden;
           position: relative;
+          overflow: hidden;
           box-sizing: border-box;
         }
 
         .uiux-hero-container {
           width: 100%;
           max-width: 1440px;
-          min-height: 610px;
-          margin: auto;
-          padding: 115px 64px 35px;
+          min-height: 640px;
+          margin: 0 auto;
+
+          padding: 125px 64px 25px;
+
           display: grid;
-          grid-template-columns: 1.05fr .95fr;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
           align-items: center;
-          gap: 35px;
+          gap: 25px;
+
           box-sizing: border-box;
         }
 
@@ -130,21 +130,28 @@ function UIUXHero() {
         .uiux-hero-content {
           position: relative;
           z-index: 2;
+          width: 100%;
           max-width: 700px;
+          min-width: 0;
         }
 
         .uiux-eyebrow {
           display: block;
           margin-bottom: 20px;
+
           color: #9275c5;
+
           font-family: Georgia, "Times New Roman", serif;
           font-size: 40px;
           line-height: 1.2;
+          font-weight: 400;
         }
 
         .uiux-hero-content h1 {
-          margin: 0 0 30px;
+          margin: 0;
+
           color: #fff;
+
           font-family: Georgia, "Times New Roman", serif;
           font-size: 39px;
           font-weight: 400;
@@ -152,8 +159,11 @@ function UIUXHero() {
         }
 
         .uiux-subscription {
-          margin-bottom: 10px;
+          margin-top: 112px;
+          margin-bottom: 8px;
+
           color: #fff;
+
           font-family: Georgia, "Times New Roman", serif;
           font-size: 23px;
         }
@@ -165,32 +175,44 @@ function UIUXHero() {
         }
 
         .uiux-description {
-          margin: 0 0 28px;
+          max-width: 650px;
+          margin: 0 0 27px;
+
           color: #656565;
+
           font-family: Arial, Helvetica, sans-serif;
           font-size: 17px;
           line-height: 1.6;
         }
 
+        /* BUTTON AND TRUST TEXT */
+
         .uiux-hero-bottom {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 12px;
         }
 
         .uiux-audit-button {
           flex-shrink: 0;
+
           display: inline-flex;
           justify-content: center;
           align-items: center;
-          padding: 14px 22px;
+
           min-height: 52px;
+          padding: 14px 22px;
+
           border-radius: 40px;
           background: linear-gradient(110deg, #5930ca, #9270c8);
+
           color: #fff;
+
           font-family: Arial, Helvetica, sans-serif;
           font-size: 18px;
           text-decoration: none;
+          white-space: nowrap;
+
           transition: .3s ease;
         }
 
@@ -202,110 +224,49 @@ function UIUXHero() {
         .uiux-trust-text {
           max-width: 410px;
           margin: 0;
+
           color: #626262;
+
           font-family: Arial, Helvetica, sans-serif;
           font-size: 16px;
           line-height: 1.55;
         }
 
-        /* RIGHT VISUAL */
+        /* RIGHT IMAGE */
 
         .uiux-hero-visual {
-          position: relative;
           width: 100%;
-          max-width: 570px;
-          height: 420px;
-          margin: auto;
+          max-width: 650px;
+          min-width: 0;
+
           display: flex;
           align-items: center;
           justify-content: center;
-        }
 
-        .uiux-image-wrap {
           position: relative;
-          width: 390px;
-          height: 390px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          animation: uiuxFloat 5s ease-in-out infinite;
+          margin: 0 auto;
         }
 
-        .uiux-image-wrap img {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
+        .uiux-character-image {
           display: block;
+
+          width: 100%;
+          height: auto;
+          max-height: 520px;
+
+          object-fit: contain;
+          object-position: center;
+
+          animation: uiuxCharacterFloat 5s ease-in-out infinite;
         }
 
-        @keyframes uiuxFloat {
+        @keyframes uiuxCharacterFloat {
           0%, 100% {
             transform: translateY(0);
           }
 
           50% {
-            transform: translateY(-9px);
-          }
-        }
-
-        /* FLOATING LABELS */
-
-        .uiux-label {
-          position: absolute;
-          z-index: 3;
-          min-width: 130px;
-          padding: 10px 20px;
-          border-radius: 30px;
-          background: #b96c42;
-          color: #fff;
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 14px;
-          text-align: center;
-          white-space: nowrap;
-          box-shadow: 0 5px 18px rgba(0,0,0,.25);
-          animation: uiuxLabelFloat 4s ease-in-out infinite;
-        }
-
-        .uiux-label::after {
-          content: "";
-          position: absolute;
-          bottom: -8px;
-          left: 15px;
-          border-top: 10px solid #b96c42;
-          border-right: 10px solid transparent;
-        }
-
-        .uiux-label-wireframe {
-          top: 105px;
-          left: 0;
-          animation-delay: -.5s;
-        }
-
-        .uiux-label-design {
-          top: 80px;
-          right: 0;
-          animation-delay: -1.5s;
-        }
-
-        .uiux-label-ux {
-          top: 275px;
-          right: -15px;
-          animation-delay: -2s;
-        }
-
-        .uiux-label-prototype {
-          bottom: 20px;
-          left: 25%;
-          animation-delay: -1s;
-        }
-
-        @keyframes uiuxLabelFloat {
-          0%, 100% {
-            transform: translateY(0);
-          }
-
-          50% {
-            transform: translateY(-7px);
+            transform: translateY(-8px);
           }
         }
 
@@ -315,13 +276,17 @@ function UIUXHero() {
           width: 100%;
           overflow: hidden;
           position: relative;
+
           padding: 12px 0 30px;
+          margin-top: 0;
         }
 
         .uiux-logo-track {
           display: flex;
           align-items: center;
+
           width: max-content;
+
           animation: uiuxLogoScroll 32s linear infinite;
         }
 
@@ -333,7 +298,9 @@ function UIUXHero() {
           flex: 0 0 165px;
           width: 165px;
           height: 85px;
+
           margin: 0 10px;
+
           display: flex;
           justify-content: center;
           align-items: center;
@@ -343,6 +310,7 @@ function UIUXHero() {
           width: 100%;
           max-width: 150px;
           max-height: 75px;
+
           object-fit: contain;
           display: block;
         }
@@ -359,11 +327,12 @@ function UIUXHero() {
 
         /* TABLET */
 
-        @media(max-width: 1050px) {
+        @media (max-width: 1050px) {
+
           .uiux-hero-container {
-            padding: 110px 40px 30px;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            padding: 120px 40px 30px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 15px;
           }
 
           .uiux-hero-content h1 {
@@ -374,15 +343,21 @@ function UIUXHero() {
             font-size: 34px;
           }
 
-          .uiux-image-wrap {
-            width: 330px;
-            height: 330px;
+          .uiux-subscription {
+            margin-top: 75px;
+            font-size: 21px;
           }
 
-          .uiux-label {
-            min-width: 110px;
-            font-size: 12px;
-            padding: 9px 14px;
+          .uiux-description {
+            font-size: 15px;
+          }
+
+          .uiux-character-image {
+            max-height: 430px;
+          }
+
+          .uiux-hero-bottom {
+            flex-wrap: wrap;
           }
 
           .uiux-trust-text {
@@ -392,14 +367,17 @@ function UIUXHero() {
 
         /* MOBILE */
 
-        @media(max-width: 750px) {
+        @media (max-width: 750px) {
+
           .uiux-hero {
             min-height: auto;
           }
 
           .uiux-hero-container {
             min-height: auto;
-            padding: 100px 24px 20px;
+
+            padding: 115px 24px 20px;
+
             grid-template-columns: 1fr;
             gap: 25px;
           }
@@ -417,6 +395,7 @@ function UIUXHero() {
           }
 
           .uiux-subscription {
+            margin-top: 45px;
             font-size: 20px;
           }
 
@@ -436,33 +415,15 @@ function UIUXHero() {
           }
 
           .uiux-hero-visual {
-            height: 370px;
-            max-width: 480px;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
           }
 
-          .uiux-image-wrap {
-            width: 310px;
-            height: 310px;
-          }
-
-          .uiux-label-wireframe {
-            left: 0;
-            top: 75px;
-          }
-
-          .uiux-label-design {
-            right: 0;
-            top: 55px;
-          }
-
-          .uiux-label-ux {
-            right: 0;
-            top: 240px;
-          }
-
-          .uiux-label-prototype {
-            bottom: 5px;
-            left: 25%;
+          .uiux-character-image {
+            width: 100%;
+            height: auto;
+            max-height: none;
           }
 
           .uiux-logo-item {
@@ -477,36 +438,44 @@ function UIUXHero() {
           }
         }
 
-        @media(max-width: 420px) {
+        /* SMALL MOBILE */
+
+        @media (max-width: 420px) {
+
+          .uiux-hero-container {
+            padding-left: 18px;
+            padding-right: 18px;
+          }
+
           .uiux-hero-content h1 {
             font-size: 27px;
           }
 
-          .uiux-hero-visual {
-            height: 320px;
+          .uiux-eyebrow {
+            font-size: 29px;
           }
 
-          .uiux-image-wrap {
-            width: 270px;
-            height: 270px;
+          .uiux-subscription {
+            font-size: 19px;
           }
 
-          .uiux-label {
-            min-width: 95px;
-            padding: 8px 11px;
-            font-size: 11px;
+          .uiux-audit-button {
+            font-size: 16px;
           }
         }
 
-        @media(prefers-reduced-motion: reduce) {
-          .uiux-image-wrap,
-          .uiux-label,
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+          .uiux-character-image,
           .uiux-logo-track {
             animation: none;
           }
         }
 
       `}</style>
+
     </section>
   );
 }
