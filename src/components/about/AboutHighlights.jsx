@@ -7,7 +7,7 @@ import guideImage from "../../assets/images/about/about-guide.jpg";
 function AboutHighlights() {
   return (
     <section className="about-highlights">
-      <div className="about-highlights-container">
+      
 
         {/* Main Heading */}
         <h2 className="about-highlights-title">
@@ -124,13 +124,13 @@ function AboutHighlights() {
         </div>
 
         {/* Articles Heading */}
-        <div className="about-articles-heading">
+        {/* <div className="about-articles-heading">
           <h2>
             Our expert <span>articles</span>
           </h2>
         </div>
 
-      </div>
+      </div> */}
 
       <style>{`
         .about-highlights {
