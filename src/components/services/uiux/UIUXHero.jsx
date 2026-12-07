@@ -67,7 +67,7 @@ function UIUXHero() {
           </div>
         </div>
 
-        {/* RIGHT IMAGE - COMPLETE IMAGE WITH LABELS */}
+        {/* RIGHT IMAGE */}
         <div className="uiux-hero-visual">
 
           <img
@@ -118,9 +118,9 @@ function UIUXHero() {
           padding: 125px 64px 25px;
 
           display: grid;
-          grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           align-items: center;
-          gap: 25px;
+          gap: 30px;
 
           box-sizing: border-box;
         }
@@ -131,8 +131,9 @@ function UIUXHero() {
           position: relative;
           z-index: 2;
           width: 100%;
-          max-width: 700px;
+          max-width: 650px;
           min-width: 0;
+          justify-self: start;
         }
 
         .uiux-eyebrow {
@@ -241,10 +242,11 @@ function UIUXHero() {
 
           display: flex;
           align-items: center;
-          justify-content: center;
+          justify-content: flex-end;
 
           position: relative;
-          margin: 0 auto;
+          margin: 0;
+          justify-self: end;
         }
 
         .uiux-character-image {
@@ -252,7 +254,7 @@ function UIUXHero() {
 
           width: 100%;
           height: auto;
-          max-height: 520px;
+          max-height: 580px;
 
           object-fit: contain;
           object-position: center;
@@ -332,7 +334,7 @@ function UIUXHero() {
           .uiux-hero-container {
             padding: 120px 40px 30px;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 15px;
+            gap: 20px;
           }
 
           .uiux-hero-content h1 {
@@ -418,6 +420,8 @@ function UIUXHero() {
             width: 100%;
             max-width: 550px;
             margin: 0 auto;
+            justify-self: center;
+            justify-content: center;
           }
 
           .uiux-character-image {
