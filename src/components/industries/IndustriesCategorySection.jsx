@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import supremeDecor from "../../assets/images/supreme-decore-white.png";
 import vastuvann from "../../assets/images/vastuvan-white.png";
 import humThreads from "../../assets/images/humthreads-white.png";
-import arti from "../../assets/images/arti-white.png";
+import arti from "../../assets/images/Arti-white.png";
 import keauty from "../../assets/images/k-beauty-white.png";
 import chandrika from "../../assets/images/chandrika-white.png";
 import hackers from "../../assets/images/hackers-white.png";

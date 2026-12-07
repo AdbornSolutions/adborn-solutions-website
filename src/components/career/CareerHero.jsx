@@ -7,7 +7,7 @@ import hackers from "../../assets/images/hackers-white.png";
 import humthreads from "../../assets/images/humthreads-white.png";
 import supreme from "../../assets/images/supreme-decore-white.png";
 import vastuvan from "../../assets/images/vastuvan-white.png";
-import arti from "../../assets/images/arti-white.png";
+import arti from "../../assets/images/Arti-white.png";
 import kbeauty from "../../assets/images/k-beauty-white.png";
 
 // CLIENT LOGOS
