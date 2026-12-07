@@ -1,5 +1,5 @@
 
-import artiLogo from "../../assets/images/Arti-white.png";
+import artiLogo from "../../assets/images/arti-white.png";
 import keautyLogo from "../../assets/images/k-beauty-white.png";
 import chandrikaLogo from "../../assets/images/chandrika-white.png";
 import hackersLogo from "../../assets/images/hackers-white.png";

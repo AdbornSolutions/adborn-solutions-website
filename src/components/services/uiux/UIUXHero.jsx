@@ -6,7 +6,7 @@ import uiuxHero from "../../../assets/images/services/uiux-hero.png";
 import humThreads from "../../../assets/images/humthreads-white.png";
 import supremeDecore from "../../../assets/images/supreme-decore-white.png";
 import vastuVann from "../../../assets/images/vastuvan-white.png";
-import artiAgencies from "../../../assets/images/Arti-white.png";
+import artiAgencies from "../../../assets/images/arti-white.png";
 import keauty from "../../../assets/images/k-beauty-white.png";
 import chandrika from "../../../assets/images/chandrika-white.png";
 import hackers from "../../../assets/images/hackers-white.png";
