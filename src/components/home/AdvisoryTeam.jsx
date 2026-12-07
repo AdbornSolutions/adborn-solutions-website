@@ -1,11 +1,11 @@
-const saurabhImg = "/src/assets/images/saurabh-limje.jpg";
-const dayalImg = "/src/assets/images/dayal-shere.jpg";
-const subhodImg = "/src/assets/images/subhod-manjarKhede.jpg";
-const vibhaImg = "/src/assets/images/vibha-singh.jpg";
-const sanjanaImg = "/src/assets/images/sanjana-shah.jpg";
-const manasImg = "/src/assets/images/manas-patni.jpg";
-const sayaliImg = "/src/assets/images/sayali-kohad.jpg";
-const wasudeoImg = "/src/assets/images/wasudeo-lakhamapure.jpg";
+import saurabhImg from "../../assets/images/saurabh-limje.jpg";
+import dayalImg from "../../assets/images/dayal-shere.jpg";
+import subhodImg from "../../assets/images/subhod-manjarkhede.jpg";
+import vibhaImg from "../../assets/images/vibha-singh.jpg";
+import sanjanaImg from "../../assets/images/sanjana-shah.jpg";
+import manasImg from "../../assets/images/manas-patni.jpg";
+import sayaliImg from "../../assets/images/sayali-kohad.jpg";
+import wasudeoImg from "../../assets/images/wasudeo-lakhamapure.jpg";
 
 const people = {
   saurabh: {
