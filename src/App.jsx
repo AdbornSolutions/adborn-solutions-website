@@ -15,7 +15,6 @@ import Contact from "./pages/Contact";
 import Pricing from "./pages/Pricing";
 import Career from "./pages/Career";
 import About from "./pages/About";
-import PortfolioUIUX from "./pages/PortfolioUIUX";
 import OurPeople from "./pages/OurPeople";
 import Blog from "./pages/Blog";
 import Industries from "./pages/Industries";
@@ -131,11 +130,7 @@ function App() {
               element={<OurPeople />}
             />
 
-            {/* UI/UX Portfolio */}
-            <Route
-              path="/portfolio/ui-ux-design"
-              element={<PortfolioUIUX />}
-            />
+           
 
             {/* Blog */}
             <Route path="/blog" element={<Blog />} />
