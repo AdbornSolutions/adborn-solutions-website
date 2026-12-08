@@ -69,10 +69,15 @@ function SocialMediaReviews() {
           {/* RIGHT RATING */}
           <div className="reviews-rating">
 
-            <button className="write-review">
-              <span>★</span>
-              Write a review
-            </button>
+<a
+  className="write-review"
+  href="https://search.google.com/local/writereview?placeid=ChIJOyrtOyq_1DsR2XGjcFvq-zs"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span>★</span>
+  Write a review
+</a>
 
             <div className="google-rating">
               <strong>4.9</strong>

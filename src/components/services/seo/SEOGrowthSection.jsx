@@ -29,7 +29,6 @@ function SEOGrowthSection() {
 
   return (
     <section className="seo-growth-section">
-
       <div className="seo-growth-container">
 
         {/* SECTION HEADING */}
@@ -48,37 +47,28 @@ function SEOGrowthSection() {
           </p>
         </div>
 
-
         {/* GROWTH CARDS */}
         <div className="seo-growth-grid">
-
           {growthCards.map((card, index) => (
             <div
               className={`seo-growth-card ${card.className}`}
               key={index}
             >
               <div className="seo-growth-card-content">
-
                 <h3>{card.title}</h3>
-
                 <p>{card.description}</p>
-
               </div>
             </div>
           ))}
-
         </div>
-
 
         {/* BOTTOM STATISTIC BANNER */}
         <div className="seo-growth-stat">
-
           <div className="seo-growth-stat-number">
             55%
           </div>
 
           <div className="seo-growth-stat-content">
-
             <h3>
               of Website Traffic Comes from Organic Search
             </h3>
@@ -88,13 +78,10 @@ function SEOGrowthSection() {
               and revenue. Capture this traffic to achieve
               measurable, sustainable growth effectively.
             </p>
-
           </div>
-
         </div>
 
       </div>
-
 
       <style>{`
 
@@ -106,9 +93,7 @@ function SEOGrowthSection() {
           width: 100%;
           background: #000000;
           color: #ffffff;
-
           padding: 75px 0 15px;
-
           box-sizing: border-box;
           overflow: hidden;
         }
@@ -116,13 +101,10 @@ function SEOGrowthSection() {
         .seo-growth-container {
           width: 100%;
           max-width: 1440px;
-
           margin: 0 auto;
           padding: 0 15px;
-
           box-sizing: border-box;
         }
-
 
         /* =====================================
            SECTION HEADING
@@ -131,16 +113,13 @@ function SEOGrowthSection() {
         .seo-growth-heading {
           width: 100%;
           text-align: center;
-
           margin-bottom: 32px;
           padding: 0 20px;
-
           box-sizing: border-box;
         }
 
         .seo-growth-heading h2 {
           margin: 0 0 12px;
-
           color: #ffffff;
 
           font-family:
@@ -155,9 +134,7 @@ function SEOGrowthSection() {
 
         .seo-growth-heading p {
           max-width: 930px;
-
           margin: 0 auto;
-
           color: #666666;
 
           font-family:
@@ -170,26 +147,24 @@ function SEOGrowthSection() {
           font-weight: 400;
         }
 
-
         /* =====================================
            FOUR CARD GRID
         ===================================== */
 
         .seo-growth-grid {
           width: 100%;
-
           display: grid;
 
           grid-template-columns:
-            repeat(4, minmax(0, 1fr));
+            1.08fr 1fr 1fr 1.08fr;
 
           align-items: center;
-
           gap: 0;
 
           margin-top: 30px;
+          position: relative;
+          isolation: isolate;
         }
-
 
         /* =====================================
            COMMON CARD
@@ -197,19 +172,17 @@ function SEOGrowthSection() {
 
         .seo-growth-card {
           position: relative;
-
           width: 100%;
-          height: 260px;
+          height: 234px;
+          min-height: 234px;
 
           display: flex;
           align-items: center;
 
           padding: 25px 17px;
-
           box-sizing: border-box;
 
           border-radius: 27px;
-
           overflow: hidden;
 
           transition:
@@ -223,26 +196,25 @@ function SEOGrowthSection() {
           z-index: 2;
         }
 
-
         /* =====================================
            CARD 1 - PURPLE
         ===================================== */
 
         .seo-growth-card-purple {
           background: #4b2cbd;
+          border-radius: 27px 0 0 27px;
 
           clip-path: polygon(
             0 0,
             100% 0,
-            96% 4%,
-            96% 96%,
+            96% 5%,
+            96% 95%,
             100% 100%,
             0 100%
           );
 
-          border-radius: 27px 0 0 27px;
+          z-index: 2;
         }
-
 
         /* =====================================
            CARD 2 - BLACK
@@ -251,8 +223,8 @@ function SEOGrowthSection() {
         .seo-growth-card-black {
           background: #000000;
           border-radius: 0;
+          z-index: 1;
         }
-
 
         /* =====================================
            CARD 3 - LAVENDER
@@ -261,8 +233,8 @@ function SEOGrowthSection() {
         .seo-growth-card-lavender {
           background: #9576e5;
           border-radius: 27px;
+          z-index: 2;
         }
-
 
         /* =====================================
            CARD 4 - DARK GREY
@@ -271,8 +243,12 @@ function SEOGrowthSection() {
         .seo-growth-card-grey {
           background: #353535;
           border-radius: 27px;
-        }
 
+          margin-left: -18px;
+          width: calc(100% + 18px);
+
+          z-index: 3;
+        }
 
         /* =====================================
            CARD TYPOGRAPHY
@@ -280,7 +256,6 @@ function SEOGrowthSection() {
 
         .seo-growth-card h3 {
           margin: 0 0 12px;
-
           color: #ffffff;
 
           font-family:
@@ -288,14 +263,13 @@ function SEOGrowthSection() {
             "Times New Roman",
             serif;
 
-          font-size: 23px;
+          font-size: 20px;
           line-height: 1.4;
           font-weight: 400;
         }
 
         .seo-growth-card p {
           margin: 0;
-
           color: #ffffff;
 
           font-family:
@@ -303,7 +277,7 @@ function SEOGrowthSection() {
             Helvetica,
             sans-serif;
 
-          font-size: 15px;
+          font-size: 13px;
           line-height: 1.55;
           font-weight: 400;
         }
@@ -312,14 +286,12 @@ function SEOGrowthSection() {
           color: #777777;
         }
 
-
         /* =====================================
            BOTTOM STATISTIC BANNER
         ===================================== */
 
         .seo-growth-stat {
           width: 92%;
-
           min-height: 132px;
 
           margin: 43px auto 0;
@@ -335,10 +307,8 @@ function SEOGrowthSection() {
           border-radius: 38px;
 
           box-sizing: border-box;
-
           background: transparent;
         }
-
 
         /* =====================================
            55% NUMBER
@@ -346,7 +316,6 @@ function SEOGrowthSection() {
 
         .seo-growth-stat-number {
           flex-shrink: 0;
-
           color: #e83e58;
 
           font-family:
@@ -359,7 +328,6 @@ function SEOGrowthSection() {
           font-weight: 700;
         }
 
-
         /* =====================================
            STATISTIC CONTENT
         ===================================== */
@@ -368,13 +336,11 @@ function SEOGrowthSection() {
           display: flex;
           flex-direction: column;
           justify-content: center;
-
           gap: 5px;
         }
 
         .seo-growth-stat-content h3 {
           margin: 0;
-
           color: #e83e58;
 
           font-family:
@@ -389,7 +355,6 @@ function SEOGrowthSection() {
 
         .seo-growth-stat-content p {
           margin: 0;
-
           color: #ffffff;
 
           font-family:
@@ -401,7 +366,6 @@ function SEOGrowthSection() {
           line-height: 1.5;
           font-weight: 400;
         }
-
 
         /* =====================================
            TABLET
@@ -430,17 +394,33 @@ function SEOGrowthSection() {
 
           .seo-growth-card {
             height: 220px;
+            min-height: 220px;
+            width: 100%;
+            margin-left: 0;
             padding: 25px;
             border-radius: 22px;
             clip-path: none;
           }
 
+          .seo-growth-card-purple {
+            border-radius: 22px;
+          }
+
           .seo-growth-card-black {
             background: #1b1b1b;
+            border-radius: 22px;
           }
 
           .seo-growth-card-black p {
             color: #ffffff;
+          }
+
+          .seo-growth-card-lavender {
+            border-radius: 22px;
+          }
+
+          .seo-growth-card-grey {
+            border-radius: 22px;
           }
 
           .seo-growth-card h3 {
@@ -455,9 +435,7 @@ function SEOGrowthSection() {
             width: 96%;
             padding: 22px 25px;
           }
-
         }
-
 
         /* =====================================
            MOBILE
@@ -488,21 +466,26 @@ function SEOGrowthSection() {
             line-height: 1.6;
           }
 
-          /* STACK CARDS */
-
           .seo-growth-grid {
             grid-template-columns: 1fr;
             gap: 14px;
           }
 
           .seo-growth-card {
+            width: 100%;
             height: auto;
             min-height: 175px;
-
+            margin-left: 0;
             padding: 28px 23px;
-
             border-radius: 22px;
             clip-path: none;
+          }
+
+          .seo-growth-card-purple,
+          .seo-growth-card-black,
+          .seo-growth-card-lavender,
+          .seo-growth-card-grey {
+            border-radius: 22px;
           }
 
           .seo-growth-card-black {
@@ -523,22 +506,17 @@ function SEOGrowthSection() {
             line-height: 1.55;
           }
 
-
           /* STATISTIC BANNER */
 
           .seo-growth-stat {
             width: 100%;
-
             min-height: 130px;
 
             margin-top: 28px;
-
             padding: 22px 16px;
 
             gap: 10px;
-
             border-radius: 24px;
-
             align-items: center;
           }
 
@@ -554,9 +532,7 @@ function SEOGrowthSection() {
             font-size: 11px;
             line-height: 1.5;
           }
-
         }
-
 
         /* =====================================
            SMALL MOBILE
@@ -596,11 +572,9 @@ function SEOGrowthSection() {
           .seo-growth-stat-content p {
             font-size: 10px;
           }
-
         }
 
       `}</style>
-
     </section>
   );
 }

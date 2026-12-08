@@ -496,49 +496,79 @@ function Navbar() {
            DESKTOP CALL BUTTON
         ============================== */
 
-        .call-button {
-          width: 54px;
-          height: 54px;
-          min-width: 54px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 0;
-          border-radius: 50px;
-          background: linear-gradient(90deg, #6c63ff 0%, #a56eff 100%);
-          color: #ffffff;
-          text-decoration: none;
-          overflow: hidden;
-          white-space: nowrap;
-          flex-shrink: 0;
-          transition: width 0.35s ease, min-width 0.35s ease,
-            padding 0.35s ease, box-shadow 0.3s ease;
-        }
+       /* ==============================
+   DESKTOP CALL BUTTON
+============================== */
 
-        .call-button:hover {
-          width: 158px;
-          min-width: 158px;
-          padding: 0 18px;
-          justify-content: center;
-          box-shadow: 0 7px 22px rgba(108, 99, 255, 0.28);
-        }
+.call-button {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
 
-        .call-label {
-          display: block;
-          max-width: 0;
-          opacity: 0;
-          overflow: hidden;
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 14px;
-          font-weight: 600;
-          transition: max-width 0.3s ease, opacity 0.2s ease;
-        }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
 
-        .call-button:hover .call-label {
-          max-width: 105px;
-          opacity: 1;
-        }
+  padding: 0;
+  border-radius: 50px;
+
+  background: linear-gradient(90deg, #6c63ff 0%, #a56eff 100%);
+  color: #ffffff;
+  text-decoration: none;
+
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  transition:
+    width 0.35s ease,
+    min-width 0.35s ease,
+    box-shadow 0.3s ease;
+}
+
+.call-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.call-button:hover {
+  width: 158px;
+  min-width: 158px;
+
+  padding: 0;
+  gap: 7px;
+
+  justify-content: center;
+  border-radius: 50px;
+
+  box-shadow: 0 7px 22px rgba(108, 99, 255, 0.28);
+}
+
+.call-label {
+  display: block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+
+  transition:
+    max-width 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.call-button:hover .call-label {
+  max-width: 105px;
+  opacity: 1;
+}
 
         /* ==============================
            MOBILE TOGGLE

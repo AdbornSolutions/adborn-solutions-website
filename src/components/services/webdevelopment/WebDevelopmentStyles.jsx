@@ -1,5 +1,4 @@
 
-
 function WebDevelopmentStyles() {
   const styles = [
     {
@@ -102,14 +101,7 @@ function WebDevelopmentStyles() {
           white-space: nowrap;
           animation: webdevLabelFloat 4s ease-in-out infinite;
           animation-delay: calc(var(--label-index) * -0.7s);
-          transition:
-            box-shadow 0.3s ease,
-            background 0.3s ease;
-        }
-
-        .webdev-style-label:hover {
-          background: #101010;
-          box-shadow: 0 0 18px currentColor;
+          transition: background 0.3s ease;
         }
 
         /* INDIVIDUAL LABEL POSITIONS */

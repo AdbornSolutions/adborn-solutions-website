@@ -5,11 +5,9 @@ import videoEditingImage from "../../../assets/images/services/video-editing-her
 function VideoEditingHero() {
   return (
     <section className="video-editing-hero">
-
       <div className="video-editing-container">
 
         {/* LEFT CONTENT */}
-
         <div className="video-editing-content">
 
           <h1>
@@ -27,6 +25,7 @@ function VideoEditingHero() {
             visuals — that’s how we make your videos perform.
           </p>
 
+          {/* CONTACT PAGE BUTTON */}
           <Link
             to="/contact"
             className="video-editing-cta"
@@ -36,22 +35,9 @@ function VideoEditingHero() {
 
         </div>
 
-
         {/* RIGHT IMAGE */}
-
+        {/* Labels are included in the original image */}
         <div className="video-editing-visual">
-
-          <div className="video-editing-label label-top-left">
-            Testimonial &amp;
-            <br />
-            Interview Editing
-          </div>
-
-          <div className="video-editing-label label-top-right">
-            Motion graphics and
-            <br />
-            animation
-          </div>
 
           <img
             src={videoEditingImage}
@@ -59,26 +45,26 @@ function VideoEditingHero() {
             className="video-editing-image"
           />
 
-          <div className="video-editing-label label-bottom-right">
-            Social media editing
-          </div>
-
         </div>
 
       </div>
 
-
       <style>{`
 
-        /* MAIN SECTION */
+        /* =================================
+           MAIN SECTION
+        ================================= */
 
         .video-editing-hero {
           width: 100%;
           min-height: 610px;
+
           background: #000000;
           color: #ffffff;
+
           display: flex;
           align-items: center;
+
           overflow: hidden;
           box-sizing: border-box;
         }
@@ -86,6 +72,7 @@ function VideoEditingHero() {
         .video-editing-container {
           width: 100%;
           max-width: 1440px;
+
           margin: 0 auto;
           padding: 125px 65px 65px;
 
@@ -97,12 +84,15 @@ function VideoEditingHero() {
           box-sizing: border-box;
         }
 
-
-        /* LEFT CONTENT */
+        /* =================================
+           LEFT CONTENT
+        ================================= */
 
         .video-editing-content {
           width: 100%;
           max-width: 700px;
+          position: relative;
+          z-index: 2;
         }
 
         .video-editing-content h1 {
@@ -139,8 +129,9 @@ function VideoEditingHero() {
           line-height: 1.65;
         }
 
-
-        /* CTA BUTTON */
+        /* =================================
+           CTA BUTTON
+        ================================= */
 
         .video-editing-cta {
           display: inline-flex;
@@ -172,17 +163,20 @@ function VideoEditingHero() {
 
         .video-editing-cta:hover {
           transform: translateY(-3px);
-          box-shadow: 0 8px 25px rgba(125, 85, 220, 0.3);
+
+          box-shadow:
+            0 8px 25px rgba(125, 85, 220, 0.3);
         }
 
-
-        /* RIGHT VISUAL */
+        /* =================================
+           RIGHT IMAGE
+        ================================= */
 
         .video-editing-visual {
           position: relative;
 
           width: 100%;
-          min-height: 390px;
+          min-height: 410px;
 
           display: flex;
           align-items: center;
@@ -193,91 +187,88 @@ function VideoEditingHero() {
           display: block;
 
           width: 100%;
-          max-width: 460px;
-          height: auto;
+          max-width: 480px;
+
+          height: 410px;
 
           object-fit: contain;
+          object-position: center;
+
           position: relative;
           z-index: 1;
         }
 
+        /* =================================
+           LAPTOP
+        ================================= */
 
-        /* IMAGE LABELS */
+        @media (max-width: 1200px) {
 
-        .video-editing-label {
-          position: absolute;
-          z-index: 2;
+          .video-editing-container {
+            padding: 145px 45px 50px;
+            gap: 20px;
+          }
 
-          padding: 9px 17px;
+          .video-editing-content h1 {
+            font-size: 40px;
+          }
 
-          border-radius: 30px;
+          .video-editing-content p {
+            font-size: 16px;
+          }
 
-          background: #bd7950;
-          color: #ffffff;
+          .video-editing-visual {
+            min-height: 380px;
+          }
 
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 14px;
-          line-height: 1.3;
-          text-align: center;
+          .video-editing-image {
+            max-width: 440px;
+            height: 380px;
+          }
 
-          white-space: nowrap;
         }
 
-        .label-top-left {
-          top: 48px;
-          left: -5px;
-        }
-
-        .label-top-right {
-          top: 48px;
-          right: 0;
-        }
-
-        .label-bottom-right {
-          bottom: 35px;
-          right: 45px;
-        }
-
-
-        /* TABLET */
+        /* =================================
+           TABLET
+        ================================= */
 
         @media (max-width: 1024px) {
 
           .video-editing-container {
             padding: 125px 35px 60px;
+
             grid-template-columns: 1fr 0.9fr;
             gap: 20px;
           }
 
           .video-editing-content h1 {
-            font-size: 39px;
+            font-size: 36px;
+            line-height: 1.3;
           }
 
           .video-editing-content p {
             font-size: 15px;
           }
 
+          .video-editing-cta {
+            min-height: 48px;
+            padding: 0 22px;
+            font-size: 17px;
+          }
+
           .video-editing-visual {
-            min-height: 330px;
+            min-height: 340px;
           }
 
-          .video-editing-label {
-            font-size: 11px;
-            padding: 7px 12px;
-          }
-
-          .label-top-left {
-            left: 0;
-          }
-
-          .label-bottom-right {
-            right: 10px;
+          .video-editing-image {
+            height: 340px;
           }
 
         }
 
-
-        /* MOBILE */
+        /* =================================
+           MOBILE
+        ================================= */
 
         @media (max-width: 700px) {
 
@@ -289,7 +280,7 @@ function VideoEditingHero() {
             padding: 115px 22px 55px;
 
             grid-template-columns: 1fr;
-            gap: 35px;
+            gap: 25px;
           }
 
           .video-editing-content {
@@ -297,7 +288,7 @@ function VideoEditingHero() {
           }
 
           .video-editing-content h1 {
-            font-size: 36px;
+            font-size: 34px;
             line-height: 1.3;
           }
 
@@ -313,48 +304,49 @@ function VideoEditingHero() {
           }
 
           .video-editing-visual {
+            width: 100%;
             min-height: 330px;
             max-width: 500px;
             margin: 0 auto;
           }
 
           .video-editing-image {
-            max-width: 100%;
-          }
-
-          .label-top-left {
-            top: 5px;
-            left: 0;
-          }
-
-          .label-top-right {
-            top: 5px;
-            right: 0;
-          }
-
-          .label-bottom-right {
-            bottom: 5px;
-            right: 10px;
+            width: 100%;
+            max-width: 420px;
+            height: 330px;
           }
 
         }
 
-
-        /* SMALL MOBILE */
+        /* =================================
+           SMALL MOBILE
+        ================================= */
 
         @media (max-width: 400px) {
+
+          .video-editing-container {
+            padding-left: 18px;
+            padding-right: 18px;
+          }
 
           .video-editing-content h1 {
             font-size: 30px;
           }
 
-          .video-editing-visual {
-            min-height: 270px;
+          .video-editing-content p {
+            font-size: 14px;
           }
 
-          .video-editing-label {
-            font-size: 9px;
-            padding: 6px 9px;
+          .video-editing-visual {
+            min-height: 280px;
+          }
+
+          .video-editing-image {
+            height: 280px;
+          }
+
+          .video-editing-cta {
+            font-size: 15px;
           }
 
         }

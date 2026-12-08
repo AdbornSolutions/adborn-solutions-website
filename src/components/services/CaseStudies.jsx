@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import caseStudyImage from "../../assets/images/social-media-case-study.jpg";
 
 function CaseStudies() {
@@ -177,9 +178,10 @@ function CaseStudies() {
 
             </div>
 
-            <button className="read-more-btn">
+            {/* READ MORE - NAVIGATES TO OUR SERVICES */}
+            <Link to="/services" className="read-more-btn">
               Read More <span>→</span>
-            </button>
+            </Link>
 
           </div>
 
@@ -208,7 +210,6 @@ function CaseStudies() {
           padding: 68px 76px 50px;
           box-sizing: border-box;
         }
-
 
         /* =========================
            CATEGORY BUTTONS
@@ -246,12 +247,10 @@ function CaseStudies() {
           white-space: nowrap;
         }
 
-
         /* Normal hover */
         .category-btn:hover {
           background: #d2d2d2;
         }
-
 
         /* =========================
            ACTIVE PURPLE BUTTON
@@ -271,7 +270,6 @@ function CaseStudies() {
 
           transform: translateY(-1px);
         }
-
 
         /* =========================
            MAIN CARD
@@ -300,7 +298,6 @@ function CaseStudies() {
 
           transition: all 0.3s ease;
         }
-
 
         /* =========================
            IMAGE
@@ -333,7 +330,6 @@ function CaseStudies() {
           overflow: visible;
         }
 
-
         .case-study-image {
           width: 100%;
           height: 100%;
@@ -346,7 +342,6 @@ function CaseStudies() {
 
           transition: opacity 0.25s ease;
         }
-
 
         /* =========================
            ARROWS
@@ -384,21 +379,17 @@ function CaseStudies() {
             0 2px 8px rgba(0, 0, 0, 0.08);
         }
 
-
         .slider-arrow.left {
           left: -14px;
         }
-
 
         .slider-arrow.right {
           right: -14px;
         }
 
-
         .slider-arrow:hover {
           background: #f5f5f5;
         }
-
 
         /* =========================
            DOTS
@@ -419,7 +410,6 @@ function CaseStudies() {
           gap: 5px;
         }
 
-
         .slider-dots span {
           width: 5px;
           height: 5px;
@@ -431,13 +421,11 @@ function CaseStudies() {
           display: block;
         }
 
-
         .slider-dots .active-dot {
           width: 15px;
 
           border-radius: 10px;
         }
-
 
         /* =========================
            CONTENT
@@ -449,7 +437,6 @@ function CaseStudies() {
           min-width: 0;
         }
 
-
         .stats-grid {
           display: grid;
 
@@ -457,7 +444,6 @@ function CaseStudies() {
 
           width: 100%;
         }
-
 
         .stat-item {
           height: 57px;
@@ -473,18 +459,15 @@ function CaseStudies() {
           box-sizing: border-box;
         }
 
-
         .stat-item:nth-child(1),
         .stat-item:nth-child(2) {
           border-bottom: 1px solid #d2d2d4;
         }
 
-
         .stat-item:nth-child(1),
         .stat-item:nth-child(3) {
           border-right: 1px solid #d2d2d4;
         }
-
 
         .stat-item strong {
           font-family: Arial, Helvetica, sans-serif;
@@ -496,7 +479,6 @@ function CaseStudies() {
           color: #111;
         }
 
-
         .stat-item span {
           font-family: Arial, Helvetica, sans-serif;
 
@@ -505,12 +487,15 @@ function CaseStudies() {
           color: #777;
         }
 
-
         /* =========================
            READ MORE
         ========================= */
 
         .read-more-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+
           margin-top: 22px;
           margin-left: 18px;
 
@@ -528,6 +513,8 @@ function CaseStudies() {
 
           border-radius: 30px;
 
+          text-decoration: none;
+
           cursor: pointer;
 
           box-shadow:
@@ -538,7 +525,6 @@ function CaseStudies() {
             box-shadow 0.2s ease;
         }
 
-
         .read-more-btn:hover {
           transform: translateY(-2px);
 
@@ -546,13 +532,11 @@ function CaseStudies() {
             0 8px 18px rgba(0, 0, 0, 0.12);
         }
 
-
         .read-more-btn span {
           font-size: 16px;
 
           margin-left: 3px;
         }
-
 
         /* =========================
            RESPONSIVE
@@ -568,13 +552,11 @@ function CaseStudies() {
             border-radius: 35px;
           }
 
-
           .case-study-card {
             flex-direction: column;
 
             align-items: stretch;
           }
-
 
           .case-image-wrapper {
             width: 100%;
@@ -586,13 +568,11 @@ function CaseStudies() {
 
         }
 
-
         @media (max-width: 600px) {
 
           .case-studies-section {
             padding: 50px 0;
           }
-
 
           .case-studies-wrapper {
             width: calc(100% - 24px);
@@ -602,11 +582,9 @@ function CaseStudies() {
             border-radius: 28px;
           }
 
-
           .case-categories {
             gap: 7px;
           }
-
 
           .category-btn {
             font-size: 12px;
@@ -614,13 +592,11 @@ function CaseStudies() {
             padding: 8px 13px;
           }
 
-
           .case-study-card {
             padding: 15px;
 
             border-radius: 16px;
           }
-
 
           .case-image-wrapper {
             height: 180px;
@@ -628,23 +604,19 @@ function CaseStudies() {
             padding: 14px;
           }
 
-
           .stat-item {
             padding: 0 8px;
 
             gap: 5px;
           }
 
-
           .stat-item strong {
             font-size: 16px;
           }
 
-
           .stat-item span {
             font-size: 10px;
           }
-
 
           .read-more-btn {
             margin-left: 8px;
