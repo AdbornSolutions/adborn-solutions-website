@@ -4,7 +4,7 @@ import hackers from "../../assets/images/hackers-white.png";
 import humThreads from "../../assets/images/humthreads-white.png";
 import supremeDecore from "../../assets/images/supreme-decore-white.png";
 import vastuvann from "../../assets/images/vastuvan-white.png";
-import artiAgencies from "../../assets/images/Arti-white.png";
+import artiAgencies from "../../assets/images/adbornbgremovelogo.png";
 
 function OurPeopleLogoSection() {
   const logos = [

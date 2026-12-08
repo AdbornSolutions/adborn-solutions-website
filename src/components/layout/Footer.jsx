@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "../../assets/images/adborn_logo.jpg";
+import logo from "../../assets/images/adbornbgremovelogo.png";
 
 function Footer() {
   return (

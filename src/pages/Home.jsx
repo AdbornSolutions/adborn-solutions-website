@@ -9,6 +9,8 @@ import SubscriptionSection from "../components/home/SubscriptionSection";
 import ServicesSection from "../components/home/ServicesSection";
 import MarketingServicesSection from "../components/home/MarketingServicesSection";
 import CaseStudies from "../components/services/CaseStudies";
+import Pricing from "../components/services/Pricing";
+
 import SubscriptionWorkflow from "../components/services/SubscriptionWorkflow";
 import FAQ from "../components/services/FAQ";
 import ServicesCTA from "../components/services/ServicesCTA";
@@ -45,6 +47,9 @@ function Home() {
           <MarketingServicesSection />
           {/* 9. Case Studies Section */}
           <CaseStudies />
+
+        <Pricing/>
+
           {/* 10. Subscription Workflow Section */}
           <SubscriptionWorkflow />
           {/* 11. FAQ Section */}
