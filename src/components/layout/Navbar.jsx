@@ -10,18 +10,34 @@ function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const services = [
+    { label: "Social Media", path: "/services/socialmedia" },
+    { label: "UI/UX", path: "/services/uiux" },
+    { label: "SEO", path: "/services/seo" },
+    { label: "Email Marketing", path: "/services/email-marketing" },
+    { label: "Web Development", path: "/services/webdevelopment" },
+    { label: "Mobile App Development", path: "/services/mobileapp" },
+    { label: "Video Editing", path: "/services/videoediting" },
+  ];
+
+  const industries = [
+    { label: "B2B", path: "/industries/b2b" },
+    { label: "Software", path: "/industries/software" },
+    { label: "Ecommerce", path: "/industries/ecommerce" },
+  ];
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <>
       <nav className="navbar">
-
         {/* LOGO */}
-        <Link to="/" className="navbar-logo">
+        <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
           <img src={logo} alt="Adborn Solutions" />
         </Link>
 
         {/* DESKTOP NAV */}
         <div className="desktop-nav">
-
           {/* SERVICES */}
           <div
             className="nav-item dropdown-parent"
@@ -30,7 +46,6 @@ function Navbar() {
           >
             <div className="nav-title">
               <Link to="/services">Our Services</Link>
-
               <ChevronDown
                 size={15}
                 strokeWidth={2.5}
@@ -51,67 +66,34 @@ function Navbar() {
                   exit={{ opacity: 0, y: 12 }}
                   transition={{ duration: 0.18 }}
                 >
-
-                  {/* LEFT SIDE */}
                   <div className="services-dropdown-info">
-
                     <h3>Services</h3>
-
                     <p>
                       Tailored solutions to grow your business and
                       achieve your goals.
                     </p>
-
-                    <Link
-                      to="/services"
-                      className="view-all-services"
-                    >
+                    <Link to="/services" className="view-all-services">
                       View all Services <span>→</span>
                     </Link>
-
                   </div>
 
-                  {/* RIGHT SIDE */}
                   <div className="services-dropdown-links">
-
                     <div className="services-link-column">
-
-                      <Link to="/services/socialmedia">
-                        Social Media
-                      </Link>
-
-                      <Link to="services/uiux">
-                        UiUx
-                      </Link>
-
-                      <Link to="/services/seo">
-                        SEO
-                      </Link>
-
-                      <Link to="services/email-marketing">
-                        Email Marketing
-                      </Link>
-
-                      <Link to="services//webdevelopment">
-                        Web Development
-                      </Link>
-
-                      <Link to="services/mobileapp">
-                        Mobile App Development
-                      </Link>
-
+                      {services.slice(0, 4).map((service) => (
+                        <Link key={service.path} to={service.path}>
+                          {service.label}
+                        </Link>
+                      ))}
                     </div>
 
                     <div className="services-link-column">
-
-                      <Link to="services/videoediting">
-                        Video Editing
-                      </Link>
-
+                      {services.slice(4).map((service) => (
+                        <Link key={service.path} to={service.path}>
+                          {service.label}
+                        </Link>
+                      ))}
                     </div>
-
                   </div>
-
                 </motion.div>
               )}
             </AnimatePresence>
@@ -125,7 +107,6 @@ function Navbar() {
           >
             <div className="nav-title">
               <Link to="/industries">Industries</Link>
-
               <ChevronDown
                 size={15}
                 strokeWidth={2.5}
@@ -146,92 +127,55 @@ function Navbar() {
                   exit={{ opacity: 0, y: 12 }}
                   transition={{ duration: 0.18 }}
                 >
-
-                  {/* LEFT SIDE */}
                   <div className="industries-dropdown-info">
-
                     <h3>Industries</h3>
-
                     <p>
                       Our strategies are tailored to meet the unique
                       challenges of each industry.
                     </p>
-
                     <Link
                       to="/industries"
                       className="view-all-industries"
                     >
                       View all Industries <span>→</span>
                     </Link>
-
                   </div>
 
-                  {/* RIGHT SIDE */}
                   <div className="industries-dropdown-links">
-
-                    <Link to="/industries/b2b">
-                      B2B
-                    </Link>
-
-                    <Link to="/industries/software">
-                      Software
-                    </Link>
-
-                    <Link to="/industries/ecommerce">
-                      Ecommerce
-                    </Link>
-
+                    {industries.map((industry) => (
+                      <Link key={industry.path} to={industry.path}>
+                        {industry.label}
+                      </Link>
+                    ))}
                   </div>
-
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
           {/* NORMAL LINKS */}
-          <Link to="/about" className="nav-link">
-            About Us
-          </Link>
-
-          <Link to="/ourpeople" className="nav-link">
-            Our People
-          </Link>
-
-          <Link to="/pricing" className="nav-link">
-            Pricing
-          </Link>
-
-          <Link to="/career" className="nav-link">
-            Career
-          </Link>
-
+          <Link to="/about" className="nav-link">About Us</Link>
+          <Link to="/ourpeople" className="nav-link">Our People</Link>
+          <Link to="/pricing" className="nav-link">Pricing</Link>
+          <Link to="/career" className="nav-link">Career</Link>
         </div>
 
-        {/* CALL BUTTON */}
-        <Link
-          to="/contact"
-          className="call-button"
-        >
+        {/* DESKTOP CALL BUTTON */}
+        <Link to="/contact" className="call-button">
           <Phone size={19} strokeWidth={2.5} />
-
-          <span className="call-label">
-            Book a Call
-          </span>
+          <span className="call-label">Book a Call</span>
         </Link>
 
         {/* MOBILE MENU ICON */}
         <button
+          type="button"
           className="mobile-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
         >
-          {mobileMenuOpen ? (
-            <X size={24} />
-          ) : (
-            <Menu size={24} />
-          )}
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-
       </nav>
 
       {/* MOBILE MENU */}
@@ -244,43 +188,66 @@ function Navbar() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
           >
+            {/* SERVICES */}
+            <div className="mobile-menu-section">
+              <Link to="/services" onClick={closeMobileMenu}>
+                Our Services
+              </Link>
 
-            <Link to="/services">Our Services</Link>
-            <Link to="/services/socialmedia">Social Media</Link>
-            <Link to="/uiux">UiUx</Link>
-            <Link to="/services/seo">SEO</Link>
-            <Link to="services/email-marketing">Email Marketing</Link>
-            <Link to="services//webdevelopment">Web Development</Link>
-            <Link to="services/mobileapp">Mobile App Development</Link>
-            <Link to="/services/videoediting">Video Editing</Link>
+              <div className="mobile-submenu">
+                {services.map((service) => (
+                  <Link
+                    key={service.path}
+                    to={service.path}
+                    onClick={closeMobileMenu}
+                  >
+                    {service.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
 
-            <Link to="/industries">Industries</Link>
-            <Link to="/industries/b2b">B2B</Link>
-            <Link to="/industries/software">Software</Link>
-            <Link to="/industries/ecommerce">Ecommerce</Link>
+            {/* INDUSTRIES */}
+            <div className="mobile-menu-section">
+              <Link to="/industries" onClick={closeMobileMenu}>
+                Industries
+              </Link>
 
-            <Link to="/about">About Us</Link>
-            <Link to="/ourpeople">Our People</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/career">Career</Link>
+              <div className="mobile-submenu">
+                {industries.map((industry) => (
+                  <Link
+                    key={industry.path}
+                    to={industry.path}
+                    onClick={closeMobileMenu}
+                  >
+                    {industry.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
 
+            {/* OTHER LINKS */}
+            <Link to="/about" onClick={closeMobileMenu}>About Us</Link>
+            <Link to="/ourpeople" onClick={closeMobileMenu}>Our People</Link>
+            <Link to="/pricing" onClick={closeMobileMenu}>Pricing</Link>
+            <Link to="/career" onClick={closeMobileMenu}>Career</Link>
+
+            {/* MOBILE CALL BUTTON */}
             <a
               href="tel:+917488049134"
               className="mobile-book-call"
             >
               <Phone size={18} />
-              Book a Call
+              <span>Book a Call</span>
             </a>
-
           </motion.div>
         )}
       </AnimatePresence>
 
       <style>{`
-
-        /* =========================================
+        /* ==============================
            NAVBAR
-        ========================================= */
+        ============================== */
 
         .navbar {
           position: fixed;
@@ -297,9 +264,8 @@ function Navbar() {
           z-index: 9999;
           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
           font-family: Georgia, "Times New Roman", serif;
+          box-sizing: border-box;
         }
-
-        /* LOGO */
 
         .navbar-logo {
           display: flex;
@@ -315,7 +281,9 @@ function Navbar() {
           object-fit: contain;
         }
 
-        /* DESKTOP NAV */
+        /* ==============================
+           DESKTOP NAV
+        ============================== */
 
         .desktop-nav {
           margin-left: auto;
@@ -325,8 +293,6 @@ function Navbar() {
           gap: 23px;
           height: 100%;
         }
-
-        /* NAV LINKS */
 
         .nav-link,
         .nav-title a {
@@ -346,8 +312,6 @@ function Navbar() {
           color: #6c63ff;
         }
 
-        /* DROPDOWN TITLE */
-
         .nav-title {
           display: flex;
           align-items: center;
@@ -358,9 +322,7 @@ function Navbar() {
 
         .chevron {
           color: #111111;
-          transition:
-            transform 0.2s ease,
-            color 0.2s ease;
+          transition: transform 0.2s ease, color 0.2s ease;
         }
 
         .chevron.active {
@@ -368,11 +330,13 @@ function Navbar() {
           color: #6c63ff;
         }
 
-        /* DROPDOWN */
-
         .dropdown-parent {
           position: relative;
         }
+
+        /* ==============================
+           DESKTOP DROPDOWNS
+        ============================== */
 
         .mega-dropdown {
           position: absolute;
@@ -390,32 +354,6 @@ function Navbar() {
           box-sizing: border-box;
         }
 
-        .dropdown-column {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-
-        .dropdown-column a {
-          color: #222222;
-          text-decoration: none;
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 14px;
-          font-weight: 500;
-          transition:
-            color 0.2s ease,
-            padding-left 0.2s ease;
-        }
-
-        .dropdown-column a:hover {
-          color: #6c63ff;
-          padding-left: 4px;
-        }
-
-        /* =========================================
-           SERVICES DROPDOWN - UPDATED
-        ========================================= */
-
         .services-dropdown {
           width: 620px;
           padding: 25px 30px;
@@ -425,7 +363,8 @@ function Navbar() {
           align-items: start;
         }
 
-        .services-dropdown-info {
+        .services-dropdown-info,
+        .industries-dropdown-info {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
@@ -445,10 +384,10 @@ function Navbar() {
           font-family: Arial, Helvetica, sans-serif;
           font-size: 13px;
           line-height: 1.6;
-          font-weight: 400;
         }
 
-        .view-all-services {
+        .view-all-services,
+        .view-all-industries {
           color: #111111;
           font-family: Arial, Helvetica, sans-serif;
           font-size: 13px;
@@ -457,16 +396,19 @@ function Navbar() {
           transition: color 0.2s ease;
         }
 
-        .view-all-services span {
+        .view-all-services:hover,
+        .view-all-industries:hover {
+          color: #6c63ff;
+        }
+
+        .view-all-services span,
+        .view-all-industries span {
           display: inline-block;
           transition: transform 0.2s ease;
         }
 
-        .view-all-services:hover {
-          color: #6c63ff;
-        }
-
-        .view-all-services:hover span {
+        .view-all-services:hover span,
+        .view-all-industries:hover span {
           transform: translateX(4px);
         }
 
@@ -481,6 +423,7 @@ function Navbar() {
           display: flex;
           flex-direction: column;
           gap: 15px;
+          min-width: 0;
         }
 
         .services-link-column a {
@@ -490,19 +433,13 @@ function Navbar() {
           font-weight: 400;
           line-height: 1.4;
           text-decoration: none;
-          transition:
-            color 0.2s ease,
-            transform 0.2s ease;
+          transition: color 0.2s ease, transform 0.2s ease;
         }
 
         .services-link-column a:hover {
           color: #6c63ff;
           transform: translateX(3px);
         }
-
-        /* =========================================
-           INDUSTRIES DROPDOWN
-        ========================================= */
 
         .industries-dropdown {
           width: 540px;
@@ -511,12 +448,6 @@ function Navbar() {
           gap: 25px;
           border-radius: 14px;
           align-items: start;
-        }
-
-        .industries-dropdown-info {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
         }
 
         .industries-dropdown-info h3 {
@@ -536,25 +467,8 @@ function Navbar() {
         }
 
         .view-all-industries {
-          color: #111111;
-          font-family: Arial, Helvetica, sans-serif;
           font-size: 11px;
           font-weight: 600;
-          text-decoration: none;
-          transition: color 0.2s ease;
-        }
-
-        .view-all-industries span {
-          display: inline-block;
-          transition: transform 0.2s ease;
-        }
-
-        .view-all-industries:hover {
-          color: #6c63ff;
-        }
-
-        .view-all-industries:hover span {
-          transform: translateX(4px);
         }
 
         .industries-dropdown-links {
@@ -570,9 +484,7 @@ function Navbar() {
           font-size: 11px;
           font-weight: 500;
           text-decoration: none;
-          transition:
-            color 0.2s ease,
-            transform 0.2s ease;
+          transition: color 0.2s ease, transform 0.2s ease;
         }
 
         .industries-dropdown-links a:hover {
@@ -580,7 +492,9 @@ function Navbar() {
           transform: translateX(3px);
         }
 
-        /* CALL BUTTON */
+        /* ==============================
+           DESKTOP CALL BUTTON
+        ============================== */
 
         .call-button {
           width: 54px;
@@ -592,21 +506,14 @@ function Navbar() {
           gap: 8px;
           padding: 0;
           border-radius: 50px;
-          background: linear-gradient(
-            90deg,
-            #6c63ff 0%,
-            #a56eff 100%
-          );
+          background: linear-gradient(90deg, #6c63ff 0%, #a56eff 100%);
           color: #ffffff;
           text-decoration: none;
           overflow: hidden;
           white-space: nowrap;
           flex-shrink: 0;
-          transition:
-            width 0.35s ease,
-            min-width 0.35s ease,
-            padding 0.35s ease,
-            box-shadow 0.3s ease;
+          transition: width 0.35s ease, min-width 0.35s ease,
+            padding 0.35s ease, box-shadow 0.3s ease;
         }
 
         .call-button:hover {
@@ -625,9 +532,7 @@ function Navbar() {
           font-family: Arial, Helvetica, sans-serif;
           font-size: 14px;
           font-weight: 600;
-          transition:
-            max-width 0.3s ease,
-            opacity 0.2s ease;
+          transition: max-width 0.3s ease, opacity 0.2s ease;
         }
 
         .call-button:hover .call-label {
@@ -635,7 +540,9 @@ function Navbar() {
           opacity: 1;
         }
 
-        /* MOBILE TOGGLE */
+        /* ==============================
+           MOBILE TOGGLE
+        ============================== */
 
         .mobile-toggle {
           display: none;
@@ -644,59 +551,149 @@ function Navbar() {
           color: #111111;
           cursor: pointer;
           padding: 5px;
+          flex-shrink: 0;
         }
 
-        /* MOBILE MENU */
+        /* ==============================
+           MOBILE MENU - FIXED
+        ============================== */
 
         .mobile-menu {
           position: fixed;
           top: 84px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 90%;
-          max-height: calc(100vh - 110px);
+
+          /*
+            IMPORTANT:
+            Do not use left: 50% or translateX(-50%).
+            Framer Motion controls transform for animation.
+          */
+          left: max(12px, calc((100vw - 440px) / 2));
+          right: max(12px, calc((100vw - 440px) / 2));
+          width: auto;
+          max-width: 440px;
+          margin: 0 auto;
+
+          max-height: calc(100vh - 105px);
+          max-height: calc(100dvh - 105px);
+
+          overflow-x: hidden;
           overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+
           background: #ffffff;
-          border-radius: 25px;
-          padding: 18px;
+          border-radius: 22px;
+          padding: 15px;
+
           display: flex;
           flex-direction: column;
           gap: 4px;
+
           z-index: 9998;
+          box-sizing: border-box;
+
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
           font-family: Georgia, "Times New Roman", serif;
         }
 
-        .mobile-menu > a {
+        .mobile-menu > a,
+        .mobile-menu-section > a {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
+
           color: #111111;
           text-decoration: none;
-          font-size: 17px;
+          font-size: 16px;
           font-weight: 500;
-          padding: 11px 14px;
+          line-height: 1.45;
+
+          padding: 11px 12px;
           border-radius: 12px;
+
+          white-space: normal;
+          overflow-wrap: anywhere;
+          word-break: normal;
         }
 
-        .mobile-menu > a:hover {
+        .mobile-menu > a:hover,
+        .mobile-menu-section > a:hover {
           color: #6c63ff;
           background: #f5f3ff;
         }
 
+        .mobile-menu-section {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .mobile-submenu {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          padding-left: 12px;
+          box-sizing: border-box;
+        }
+
+        .mobile-submenu a {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
+
+          color: #444444;
+          text-decoration: none;
+          font-size: 15px;
+          line-height: 1.4;
+
+          padding: 10px 12px;
+          border-radius: 10px;
+
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
+        .mobile-submenu a:hover {
+          color: #6c63ff;
+          background: #f5f3ff;
+        }
+
+        /* MOBILE BOOK A CALL */
+
         .mobile-book-call {
+          width: 100%;
+          min-width: 0;
+          min-height: 48px;
+          box-sizing: border-box;
+
           margin-top: 8px;
+          padding: 12px 16px !important;
+
           display: flex !important;
           align-items: center;
           justify-content: center;
-          gap: 8px;
+          gap: 9px;
+
           color: #ffffff !important;
-          background: linear-gradient(
-            90deg,
-            #6c63ff,
-            #a56eff
-          ) !important;
+          background: linear-gradient(90deg, #6c63ff, #a56eff) !important;
+
           border-radius: 50px !important;
+          white-space: nowrap;
+          text-align: center;
+          font-size: 15px !important;
         }
 
-        /* RESPONSIVE */
+        .mobile-book-call:hover {
+          color: #ffffff !important;
+          box-shadow: 0 6px 18px rgba(108, 99, 255, 0.25);
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
 
         @media (max-width: 1000px) {
           .navbar {
@@ -743,11 +740,15 @@ function Navbar() {
           .navbar-logo img {
             height: 39px;
           }
+
+          .mobile-menu {
+            top: 82px;
+          }
         }
 
         @media (max-width: 480px) {
           .navbar {
-            width: 94%;
+            width: calc(100% - 24px);
             top: 8px;
             height: 58px;
             padding: 0 13px;
@@ -755,14 +756,49 @@ function Navbar() {
 
           .navbar-logo img {
             height: 36px;
+            max-width: 100%;
           }
 
           .mobile-menu {
             top: 75px;
-            width: 92%;
+            left: 12px;
+            right: 12px;
+            width: auto;
+            max-width: none;
+            max-height: calc(100vh - 90px);
+            max-height: calc(100dvh - 90px);
+            padding: 14px;
+            border-radius: 20px;
+          }
+
+          .mobile-menu > a,
+          .mobile-menu-section > a {
+            font-size: 15px;
+            padding: 10px 11px;
+          }
+
+          .mobile-submenu a {
+            font-size: 14px;
+            padding: 9px 11px;
           }
         }
 
+        @media (max-width: 360px) {
+          .navbar-logo img {
+            height: 32px;
+            max-width: 180px;
+          }
+
+          .mobile-toggle {
+            padding: 4px;
+          }
+
+          .mobile-menu {
+            left: 10px;
+            right: 10px;
+            padding: 12px;
+          }
+        }
       `}</style>
     </>
   );
