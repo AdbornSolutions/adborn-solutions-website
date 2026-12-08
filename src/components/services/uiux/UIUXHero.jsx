@@ -16,7 +16,7 @@ function VideoEditingHero() {
   const logos = [
     vastuVann,
     humThreads,
-    artiAgencies,
+    artiAgencies, 
     keauty,
     chandrika,
     hackers,
