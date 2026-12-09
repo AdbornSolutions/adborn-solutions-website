@@ -114,10 +114,7 @@ function WebDevelopmentTechnologies() {
           height: 78px;
           object-fit: contain;
           display: block;
-          transition:
-            transform 0.35s ease,
-            filter 0.35s ease;
-          filter: drop-shadow(0 0 0 transparent);
+          transition: transform 0.35s ease;
         }
 
         /* INDIVIDUAL LOGO SIZES */
@@ -146,12 +143,9 @@ function WebDevelopmentTechnologies() {
           height: 85px;
         }
 
-        /* HOVER GLOW */
+        /* NORMAL ZOOM - NO PURPLE GLOW */
         .webdev-tech-item:hover img {
           transform: scale(1.18);
-          filter:
-            drop-shadow(0 0 7px rgba(128, 91, 255, 0.9))
-            drop-shadow(0 0 17px rgba(128, 91, 255, 0.55));
         }
 
         /* FLOATING ANIMATION */

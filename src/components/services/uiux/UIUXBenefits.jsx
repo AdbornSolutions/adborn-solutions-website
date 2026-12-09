@@ -1,5 +1,4 @@
 
-
 const benefits = [
   {
     title: "Experience",
@@ -55,12 +54,15 @@ function UIUXBenefits() {
               >
                 <div className="uiux-benefit-content">
 
+                  {/* Title */}
                   <h3>{item.title}</h3>
 
+                  {/* Always Visible Short Description */}
                   <p className="uiux-benefit-short">
                     {item.shortText}
                   </p>
 
+                  {/* Detail Visible on Hover */}
                   <p className="uiux-benefit-detail">
                     {item.detail}
                   </p>
@@ -74,13 +76,18 @@ function UIUXBenefits() {
       </section>
 
       <style>{`
-        /* Main Section */
+
+        /* =========================================
+           MAIN SECTION
+        ========================================= */
+
         .uiux-benefits {
           width: 100%;
           background: #000;
           color: #fff;
           padding: 55px 4.5% 65px;
           overflow: hidden;
+          box-sizing: border-box;
         }
 
         .uiux-benefits-container {
@@ -89,7 +96,10 @@ function UIUXBenefits() {
           margin: 0 auto;
         }
 
-        /* Heading */
+        /* =========================================
+           SECTION HEADING
+        ========================================= */
+
         .uiux-benefits-heading {
           text-align: center;
           margin-bottom: 50px;
@@ -103,7 +113,10 @@ function UIUXBenefits() {
           margin: 0;
         }
 
-        /* Four Column Layout */
+        /* =========================================
+           FOUR COLUMN GRID
+        ========================================= */
+
         .uiux-benefits-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -111,7 +124,10 @@ function UIUXBenefits() {
           min-height: 500px;
         }
 
-        /* Individual Columns */
+        /* =========================================
+           INDIVIDUAL COLUMNS
+        ========================================= */
+
         .uiux-benefit-card {
           position: relative;
           display: flex;
@@ -120,13 +136,17 @@ function UIUXBenefits() {
           padding-left: 15px;
           padding-right: 15px;
           border-left: 1px solid #e5e5e5;
+          box-sizing: border-box;
         }
 
         .uiux-benefit-card:last-child {
           border-right: 1px solid #e5e5e5;
         }
 
-        /* Reference Image Positions */
+        /* =========================================
+           ORIGINAL CARD POSITIONS
+        ========================================= */
+
         .uiux-benefit-1 {
           padding-top: 325px;
         }
@@ -143,11 +163,21 @@ function UIUXBenefits() {
           padding-top: 195px;
         }
 
+        /* =========================================
+           CARD CONTENT
+        ========================================= */
+
         .uiux-benefit-content {
           width: 100%;
+          transition: transform 0.4s ease;
+          will-change: transform;
         }
 
-        /* Card Titles */
+        /* =========================================
+           CARD TITLES
+           ALWAYS VISIBLE
+        ========================================= */
+
         .uiux-benefit-content h3 {
           color: #fff;
           font-size: 24px;
@@ -156,39 +186,74 @@ function UIUXBenefits() {
           margin: 0 0 14px;
         }
 
-        /* Short Description */
+        /* =========================================
+           SHORT DESCRIPTION
+           ALWAYS VISIBLE
+        ========================================= */
+
         .uiux-benefit-short {
           color: #8b4cff;
           font-size: 16px;
           line-height: 1.5;
           margin: 0;
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          transition: transform 0.4s ease;
         }
 
-        /* Hover Description */
+        /* =========================================
+           DETAIL PARAGRAPH
+           HIDDEN BY DEFAULT
+        ========================================= */
+
         .uiux-benefit-detail {
           color: #fff;
           font-size: 15px;
           line-height: 1.6;
-          margin: 16px 0 0;
+          margin: 0;
           opacity: 0;
+          visibility: hidden;
           max-height: 0;
           overflow: hidden;
           transform: translateY(10px);
+
           transition:
             opacity 0.35s ease,
+            visibility 0.35s ease,
             max-height 0.4s ease,
-            transform 0.35s ease;
+            transform 0.4s ease,
+            margin 0.4s ease;
         }
 
-        /* Show Paragraph on Hover */
-        .uiux-benefit-card:hover .uiux-benefit-detail {
-          opacity: 1;
-          max-height: 150px;
-          transform: translateY(0);
+        /* =========================================
+           HOVER EFFECT
+           CONTENT MOVES UP
+           DETAIL PARAGRAPH APPEARS
+        ========================================= */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .uiux-benefit-card:hover .uiux-benefit-content {
+            transform: translateY(-35px);
+          }
+
+          .uiux-benefit-card:hover .uiux-benefit-detail {
+            opacity: 1;
+            visibility: visible;
+            max-height: 150px;
+            margin-top: 16px;
+            transform: translateY(0);
+          }
+
         }
 
-        /* Tablet */
+        /* =========================================
+           TABLET
+        ========================================= */
+
         @media (max-width: 992px) {
+
           .uiux-benefits {
             padding: 50px 4%;
           }
@@ -212,10 +277,19 @@ function UIUXBenefits() {
           .uiux-benefit-card:nth-child(4) {
             border-bottom: none;
           }
+
+          /* Preserve tablet content position */
+          .uiux-benefit-content {
+            transform: none;
+          }
         }
 
-        /* Mobile */
+        /* =========================================
+           MOBILE
+        ========================================= */
+
         @media (max-width: 600px) {
+
           .uiux-benefits {
             padding: 45px 6%;
           }
@@ -250,6 +324,10 @@ function UIUXBenefits() {
             border-bottom: 1px solid #e5e5e5 !important;
           }
 
+          .uiux-benefit-content {
+            transform: none !important;
+          }
+
           .uiux-benefit-content h3 {
             font-size: 22px;
           }
@@ -261,20 +339,46 @@ function UIUXBenefits() {
           /* Show detail on mobile */
           .uiux-benefit-detail {
             opacity: 1;
+            visibility: visible;
             max-height: 150px;
             transform: translateY(0);
+            margin-top: 16px;
             font-size: 14px;
           }
         }
 
-        /* Touch Devices */
+        /* =========================================
+           TOUCH DEVICES
+        ========================================= */
+
         @media (hover: none) {
+
+          .uiux-benefit-content {
+            transform: none !important;
+          }
+
           .uiux-benefit-detail {
             opacity: 1;
+            visibility: visible;
             max-height: 150px;
             transform: translateY(0);
+            margin-top: 16px;
           }
         }
+
+        /* =========================================
+           REDUCED MOTION
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+          .uiux-benefit-content,
+          .uiux-benefit-short,
+          .uiux-benefit-detail {
+            transition: none;
+          }
+        }
+
       `}</style>
     </>
   );

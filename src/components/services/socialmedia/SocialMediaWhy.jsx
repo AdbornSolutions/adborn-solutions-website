@@ -1,86 +1,93 @@
-function SocialMediaWhy() {
-  const cards = [
+
+function StandardSection() {
+  const stats = [
     {
-      title: "Visibility",
-      shortText:
-        "When your audience sees you often, they trust you more.",
+      title: "Increase Organic Visibility",
       description:
-        "A steady presence across platforms builds familiarity, boosts recall, and keeps your brand front and center when it’s time to make a purchase.",
+        "SEO drives high-intent traffic by boosting search visibility.",
+      extra:
+        "SEO helps your business appear in search results, attracting high-intent customers actively seeking products or services.",
     },
     {
-      title: "A Fully Unified Strategy",
-      shortText:
-        "Integrated campaigns crush objectives synergistically.",
+      title: "Generate Qualified Leads",
       description:
-        "Shatter the silos. We architect integrated campaigns where every channel—SEO, paid media, and content—works in powerful synergy to crush your objectives.",
+        "SEO attracts targeted visitors likely to convert.",
+      extra:
+        "SEO targets the right audience, attracting visitors more likely to convert",
     },
     {
-      title: "Uncompromising Clarity & Control",
-      shortText:
-        "Clear visibility drives strategic success.",
+      title: "Build Brand Authority & Trust",
       description:
-        "Command your strategy with crystal-clear visibility. We provide full-funnel transparency and data-driven insights, putting you firmly in the driver's seat.",
+        "SEO builds credibility and trust through higher rankings.",
+      extra:
+        "High rankings make your brand credible, positioning it as a trusted industry leader.",
     },
     {
-      title: "Radical Time Efficiency",
-      shortText:
-        "Seamless in-house extension saves time",
+      title: "Sustainable, Long-Term Growth",
       description:
-        "Reclaim your most valuable resource. We eliminate the grueling overhead of vetting and managing multiple freelancers, serving as your seamless, in-house extension.",
+        "SEO compounds results, delivers lasting ROI, stability.",
+      extra:
+        "SEO builds lasting ROI, compounding results for business stability over time.",
     },
   ];
 
   return (
-    <section className="social-media-why">
+    <section className="standard-section">
+      <div className="standard-container">
 
-      <div className="social-media-why-container">
-
-        {/* SECTION TITLE */}
-        <h2 className="social-media-why-title">
-          Why SMM Is Essential for Business Growth
-        </h2>
-
-        {/* CARDS */}
-        <div className="social-media-why-grid">
-
-          {cards.map((card, index) => (
-            <div
-              className={`social-media-why-card card-${index + 1}`}
-              key={card.title}
-            >
-
-              <div className="social-media-why-content">
-
-                {/* TITLE */}
-                <h3>{card.title}</h3>
-
-                {/* SHORT TEXT */}
-                <p className="social-media-why-short">
-                  {card.shortText}
-                </p>
-
-                {/* HIDDEN CONTENT */}
-                <div className="social-media-why-hidden">
-                  <p>{card.description}</p>
-                </div>
-
-              </div>
-
-            </div>
-          ))}
-
+        {/* HEADING */}
+        <div className="standard-heading">
+          <h2>
+            Why SMM Is Essential for Business Growth
+          </h2>
         </div>
 
-        {/* BOTTOM SUBSCRIPTION BOX */}
-        <div className="social-media-why-bottom">
+        {/* FOUR COLUMN GRID */}
+        <div className="standard-grid">
+          {stats.map((item, index) => (
+            <div
+              className="standard-column"
+              key={index}
+            >
+              <div className="standard-content">
 
-          <p className="social-media-why-bottom-main">
-            You don’t need a full-time SMM manager — you need results.
+                {/* TITLE */}
+                <h3>{item.title}</h3>
+
+                {/* SUBHEADING */}
+                <p className="standard-description">
+                  {item.description}
+                </p>
+
+                {/* EXTRA PARAGRAPH */}
+                {item.extra && (
+                  <p className="standard-extra">
+                    {item.extra}
+                  </p>
+                )}
+
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* BOTTOM MESSAGE */}
+        <div className="standard-message">
+
+          <p className="standard-message-title">
+            You don’t need a full-time SEO team — you need results.
           </p>
 
-          <p className="social-media-why-bottom-sub">
-            <span>With our subscription</span>, you get a full team focused
-            on delivering them.
+          <p className="standard-message-text">
+            <span>
+              SEO subscription drives traffic, leads, measurable growth
+            </span>
+
+            {" , Our SEO subscription delivers traffic, leads, and "}
+
+            <strong>
+              measurable growth with experts.
+            </strong>
           </p>
 
         </div>
@@ -89,453 +96,456 @@ function SocialMediaWhy() {
 
       <style>{`
 
-        /* ==========================================
-           SECTION
-        ========================================== */
+        /* =========================================
+           MAIN SECTION
+        ========================================= */
 
-        .social-media-why {
+        .standard-section {
           width: 100%;
           background: #000;
           color: #fff;
+          padding: 75px 0 90px;
+          box-sizing: border-box;
           overflow: hidden;
         }
 
-
-        /* ==========================================
+        /* =========================================
            CONTAINER
-        ========================================== */
+        ========================================= */
 
-        .social-media-why-container {
+        .standard-container {
           width: 100%;
-          max-width: 1200px;
-
+          max-width: 1350px;
           margin: 0 auto;
-
-          padding: 58px 20px 10px;
-
+          padding: 0 30px;
           box-sizing: border-box;
         }
 
+        /* =========================================
+           HEADING
+        ========================================= */
 
-        /* ==========================================
-           MAIN HEADING
-        ========================================== */
-
-        .social-media-why-title {
-          margin: 0 0 42px;
-
+        .standard-heading {
+          width: 100%;
           text-align: center;
-
-          color: #fff;
-
-          font-family:
-            Georgia,
-            "Times New Roman",
-            serif;
-
-          font-size: 27px;
-
-          line-height: 1.2;
-
-          font-weight: 400;
-
-          letter-spacing: 0;
+          margin-bottom: 50px;
         }
 
+        .standard-heading h2 {
+          margin: 0;
+          color: #fff;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 34px;
+          line-height: 1.3;
+          font-weight: 400;
+          letter-spacing: -0.2px;
+        }
 
-        /* ==========================================
-           GRID
-        ========================================== */
+        /* =========================================
+           FOUR COLUMN GRID
+        ========================================= */
 
-        .social-media-why-grid {
+        .standard-grid {
           width: 100%;
-
           display: grid;
-
-          grid-template-columns:
-            repeat(4, minmax(0, 1fr));
-
-          margin: 0 auto;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          height: 460px;
+          box-sizing: border-box;
         }
 
+        /* =========================================
+           COLUMN
+        ========================================= */
 
-        /* ==========================================
-           CARD
-        ========================================== */
-
-        .social-media-why-card {
+        .standard-column {
           position: relative;
-
-          height: 400px;
-
-          border-left: 1px solid rgba(255, 255, 255, 0.85);
-
+          height: 460px;
           box-sizing: border-box;
-
-          overflow: hidden;
+          border-left: 1px solid #fff;
+          padding-left: 18px;
+          padding-right: 18px;
+          transition: background 0.3s ease;
         }
 
-        .social-media-why-card:last-child {
-          border-right: 1px solid rgba(255, 255, 255, 0.85);
+        .standard-column:last-child {
+          border-right: 1px solid #fff;
         }
 
-
-        /* ==========================================
+        /* =========================================
            CONTENT POSITION
-        ========================================== */
+        ========================================= */
 
-        .social-media-why-content {
+        .standard-content {
           position: absolute;
+          left: 18px;
+          right: 18px;
+          bottom: 25px;
 
-          left: 0;
-          right: 0;
-
-          padding: 0 13px;
-
-          box-sizing: border-box;
-
-          transform: translateY(-50%);
-
-          transition:
-            top 0.45s ease,
-            transform 0.45s ease;
+          transition: transform 0.4s ease;
+          will-change: transform;
         }
 
+        /* DIFFERENT VERTICAL POSITIONS */
 
-        /* ==========================================
-           INDIVIDUAL VERTICAL POSITIONS
-        ========================================== */
-
-        .card-1 .social-media-why-content {
-          top: 67%;
+        .standard-column:nth-child(1) .standard-content {
+          bottom: 25px;
         }
 
-        .card-2 .social-media-why-content {
-          top: 57%;
+        .standard-column:nth-child(2) .standard-content {
+          bottom: 85px;
         }
 
-        .card-3 .social-media-why-content {
-          top: 48%;
+        .standard-column:nth-child(3) .standard-content {
+          bottom: 155px;
         }
 
-        .card-4 .social-media-why-content {
-          top: 43%;
+        .standard-column:nth-child(4) .standard-content {
+          bottom: 180px;
         }
 
+        /* =========================================
+           TITLE
+        ========================================= */
 
-        /* ==========================================
-           CARD TITLE
-        ========================================== */
-
-        .social-media-why-content h3 {
-          margin: 0 0 12px;
-
+        .standard-content h3 {
+          margin: 0 0 9px;
           color: #fff;
-
-          font-family:
-            Georgia,
-            "Times New Roman",
-            serif;
-
-          font-size: 18px;
-
-          line-height: 1.25;
-
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 19px;
+          line-height: 1.45;
           font-weight: 700;
+          max-width: 230px;
+          cursor: pointer;
+          transition: margin 0.3s ease;
         }
 
+        /* =========================================
+           DESCRIPTION / SUBHEADING
+           ALWAYS VISIBLE
+        ========================================= */
 
-        /* ==========================================
-           PURPLE SHORT TEXT
-        ========================================== */
-
-        .social-media-why-short {
+        .standard-description {
           margin: 0;
-
-          max-width: 255px;
-
-          color: #7c3cff;
-
-          font-family:
-            Arial,
-            Helvetica,
-            sans-serif;
-
-          font-size: 14px;
-
-          line-height: 1.55;
-
+          color: #7651e6;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 13px;
+          line-height: 1.6;
           font-weight: 400;
-        }
-
-
-        /* ==========================================
-           HIDDEN DESCRIPTION
-        ========================================== */
-
-        .social-media-why-hidden {
-          max-height: 0;
-
-          opacity: 0;
-
-          overflow: hidden;
-
-          margin-top: 0;
-
-          transform: translateY(12px);
-
-          transition:
-            max-height 0.5s ease,
-            opacity 0.35s ease,
-            transform 0.4s ease,
-            margin-top 0.4s ease;
-        }
-
-        .social-media-why-hidden p {
-          margin: 0;
-
-          max-width: 260px;
-
-          color: #fff;
-
-          font-family:
-            Arial,
-            Helvetica,
-            sans-serif;
-
-          font-size: 14px;
-
-          line-height: 1.55;
-
-          font-weight: 400;
-        }
-
-
-        /* ==========================================
-           HOVER
-        ========================================== */
-
-        .social-media-why-card:hover
-        .social-media-why-hidden {
-          max-height: 180px;
+          max-width: 220px;
 
           opacity: 1;
-
-          margin-top: 18px;
-
+          visibility: visible;
+          max-height: 150px;
+          overflow: visible;
           transform: translateY(0);
+
+          transition: transform 0.4s ease;
         }
 
+        /* =========================================
+           EXTRA PARAGRAPH
+           HIDDEN BY DEFAULT
+        ========================================= */
 
-        /* ==========================================
-           HOVER CONTENT POSITION
-        ========================================== */
-
-        .card-1:hover .social-media-why-content {
-          top: 53%;
-        }
-
-        .card-2:hover .social-media-why-content {
-          top: 48%;
-        }
-
-        .card-3:hover .social-media-why-content {
-          top: 43%;
-        }
-
-        .card-4:hover .social-media-why-content {
-          top: 40%;
-        }
-
-
-        /* ==========================================
-           BOTTOM BOX
-        ========================================== */
-
-        .social-media-why-bottom {
-          width: 78%;
-
-          min-height: 114px;
-
-          margin: 46px auto 0;
-
-          padding: 18px 25px;
-
-          border: 2px solid #3d217d;
-
-          border-radius: 30px;
-
-          display: flex;
-
-          flex-direction: column;
-
-          justify-content: center;
-
-          align-items: center;
-
-          text-align: center;
-
-          box-sizing: border-box;
-        }
-
-
-        /* ==========================================
-           BOTTOM MAIN TEXT
-        ========================================== */
-
-        .social-media-why-bottom-main {
-          margin: 0 0 6px;
-
-          color: #fff;
-
-          font-family:
-            Arial,
-            Helvetica,
-            sans-serif;
-
-          font-size: 16px;
-
-          line-height: 1.4;
-
-          font-weight: 600;
-        }
-
-
-        /* ==========================================
-           BOTTOM SUB TEXT
-        ========================================== */
-
-        .social-media-why-bottom-sub {
+        .standard-extra {
           margin: 0;
-
           color: #fff;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 12px;
+          line-height: 1.6;
+          font-weight: 400;
+          max-width: 220px;
 
-          font-family:
-            Arial,
-            Helvetica,
-            sans-serif;
+          opacity: 0;
+          visibility: hidden;
+          max-height: 0;
+          overflow: hidden;
+          transform: translateY(10px);
 
-          font-size: 16px;
+          transition:
+            opacity 0.35s ease,
+            visibility 0.35s ease,
+            max-height 0.4s ease,
+            transform 0.4s ease,
+            margin 0.4s ease;
+        }
 
-          line-height: 1.4;
+        /* =========================================
+           HOVER ANIMATION
+           TITLE + SUBHEADING MOVE UP
+           EXTRA PARAGRAPH APPEARS
+        ========================================= */
 
+        @media (hover: hover) and (pointer: fine) {
+
+          .standard-column:hover .standard-content {
+            transform: translateY(-35px);
+          }
+
+          .standard-column:hover .standard-extra {
+            opacity: 1;
+            visibility: visible;
+            max-height: 120px;
+            margin-top: 10px;
+            transform: translateY(0);
+          }
+
+        }
+
+        /* =========================================
+           BOTTOM MESSAGE
+        ========================================= */
+
+        .standard-message {
+          width: calc(100% - 100px);
+          min-height: 125px;
+          margin: 65px auto 0;
+          padding: 25px 40px;
+          box-sizing: border-box;
+          border: 2px solid #4b3195;
+          border-radius: 50px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .standard-message-title {
+          margin: 0 0 6px;
+          color: #fff;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 17px;
+          line-height: 1.35;
+          font-weight: 500;
+        }
+
+        .standard-message-text {
+          margin: 0;
+          color: #fff;
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 14px;
+          line-height: 1.6;
+          font-weight: 400;
+          max-width: 760px;
+        }
+
+        .standard-message-text span {
+          color: #20a64a;
+        }
+
+        .standard-message-text strong {
+          color: #fff;
           font-weight: 400;
         }
 
-
-        .social-media-why-bottom-sub span {
-          color: #00a87f;
-        }
-
-
-        /* ==========================================
+        /* =========================================
            TABLET
-        ========================================== */
+        ========================================= */
 
         @media (max-width: 900px) {
 
-          .social-media-why-container {
-            padding-top: 50px;
+          .standard-section {
+            padding: 60px 0 75px;
           }
 
-          .social-media-why-title {
-            font-size: 25px;
+          .standard-container {
+            max-width: 800px;
+            padding: 0 22px;
           }
 
-          .social-media-why-card {
-            height: 380px;
+          .standard-heading h2 {
+            font-size: 28px;
           }
 
-          .social-media-why-content h3 {
-            font-size: 17px;
+          .standard-grid {
+            height: 390px;
           }
 
-          .social-media-why-short,
-          .social-media-why-hidden p {
-            font-size: 13px;
+          .standard-column {
+            height: 390px;
+            padding-left: 12px;
+            padding-right: 12px;
           }
 
-          .social-media-why-bottom {
-            width: 90%;
+          .standard-content {
+            left: 12px;
+            right: 12px;
+          }
+
+          .standard-column:nth-child(1) .standard-content {
+            bottom: 20px;
+          }
+
+          .standard-column:nth-child(2) .standard-content {
+            bottom: 65px;
+          }
+
+          .standard-column:nth-child(3) .standard-content {
+            bottom: 120px;
+          }
+
+          .standard-column:nth-child(4) .standard-content {
+            bottom: 140px;
+          }
+
+          .standard-content h3 {
+            font-size: 16px;
+          }
+
+          .standard-description {
+            font-size: 11px;
+          }
+
+          .standard-extra {
+            font-size: 10px;
+          }
+
+          .standard-message {
+            width: calc(100% - 30px);
           }
         }
 
-
-        /* ==========================================
+        /* =========================================
            MOBILE
-        ========================================== */
+        ========================================= */
 
         @media (max-width: 650px) {
 
-          .social-media-why-container {
-            padding: 45px 20px 50px;
+          .standard-section {
+            padding: 50px 0 60px;
           }
 
-          .social-media-why-title {
-            font-size: 23px;
+          .standard-container {
+            padding: 0 18px;
+          }
+
+          .standard-heading {
             margin-bottom: 30px;
           }
 
-          .social-media-why-grid {
-            grid-template-columns: 1fr;
+          .standard-heading h2 {
+            font-size: 24px;
+            line-height: 1.3;
           }
 
-          .social-media-why-card {
-            height: 300px;
-
-            border-left: 1px solid rgba(255, 255, 255, 0.85);
-
-            border-right: 1px solid rgba(255, 255, 255, 0.85);
-
-            border-bottom: 0;
+          .standard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            height: auto;
           }
 
-          .social-media-why-card:last-child {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+          .standard-column {
+            height: 270px;
+            padding: 15px 12px;
           }
 
-          .social-media-why-content,
-          .card-1 .social-media-why-content,
-          .card-2 .social-media-why-content,
-          .card-3 .social-media-why-content,
-          .card-4 .social-media-why-content {
-
-            position: absolute;
-
-            top: 50% !important;
-
-            left: 0;
-            right: 0;
-
-            transform: translateY(-50%) !important;
-
-            padding: 0 24px;
+          .standard-column:nth-child(2n) {
+            border-right: 1px solid #fff;
           }
 
-          .social-media-why-card:hover
-          .social-media-why-content {
-
-            top: 50% !important;
+          .standard-column:nth-child(3),
+          .standard-column:nth-child(4) {
+            border-top: 1px solid #fff;
           }
 
-          .social-media-why-bottom {
+          .standard-content {
+            left: 12px;
+            right: 12px;
+            bottom: 20px;
+            transform: none !important;
+          }
+
+          .standard-column:nth-child(1) .standard-content,
+          .standard-column:nth-child(2) .standard-content,
+          .standard-column:nth-child(3) .standard-content,
+          .standard-column:nth-child(4) .standard-content {
+            bottom: 20px;
+          }
+
+          .standard-content h3 {
+            font-size: 15px;
+            line-height: 1.4;
+          }
+
+          .standard-description {
+            font-size: 10px;
+            max-height: none;
+            opacity: 1;
+            visibility: visible;
+            overflow: visible;
+            transform: none;
+            margin-top: 10px;
+          }
+
+          .standard-extra {
+            font-size: 9px;
+            max-height: none;
+            opacity: 1;
+            visibility: visible;
+            overflow: visible;
+            transform: none;
+            margin-top: 8px;
+          }
+
+          .standard-message {
             width: 100%;
-
-            min-height: 120px;
-
+            min-height: 130px;
             margin-top: 35px;
-
             padding: 20px 15px;
-
             border-radius: 25px;
           }
 
-          .social-media-why-bottom-main {
-            font-size: 14px;
+          .standard-message-title {
+            font-size: 13px;
           }
 
-          .social-media-why-bottom-sub {
-            font-size: 14px;
+          .standard-message-text {
+            font-size: 11px;
+          }
+        }
+
+        /* =========================================
+           SMALL MOBILE
+        ========================================= */
+
+        @media (max-width: 380px) {
+
+          .standard-heading h2 {
+            font-size: 21px;
+          }
+
+          .standard-column {
+            height: 290px;
+            padding: 12px 9px;
+          }
+
+          .standard-content {
+            left: 9px;
+            right: 9px;
+          }
+
+          .standard-content h3 {
+            font-size: 13px;
+          }
+
+          .standard-description {
+            font-size: 9px;
+          }
+
+          .standard-extra {
+            font-size: 8px;
+          }
+        }
+
+        /* =========================================
+           REDUCED MOTION
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+          .standard-content,
+          .standard-extra,
+          .standard-description {
+            transition: none;
           }
         }
 
@@ -544,4 +554,4 @@ function SocialMediaWhy() {
   );
 }
 
-export default SocialMediaWhy;
+export default StandardSection;
