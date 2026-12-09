@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 import welcomeImage from "../../assets/images/about/about-welcome.jpg";
@@ -7,7 +8,7 @@ import guideImage from "../../assets/images/about/about-guide.jpg";
 function AboutHighlights() {
   return (
     <section className="about-highlights">
-      
+      <div className="about-highlights-container">
 
         {/* Main Heading */}
         <h2 className="about-highlights-title">
@@ -123,29 +124,33 @@ function AboutHighlights() {
 
         </div>
 
-        {/* Articles Heading */}
-        {/* <div className="about-articles-heading">
-          <h2>
-            Our expert <span>articles</span>
-          </h2>
-        </div>
-
-      </div> */}
+      </div>
 
       <style>{`
+        /* =========================
+           MAIN SECTION
+        ========================= */
+
         .about-highlights {
           width: 100%;
           background: #000;
           color: #fff;
           padding: 95px 0 100px;
           box-sizing: border-box;
+          overflow: hidden;
+        }
+
+        .about-highlights *,
+        .about-highlights *::before,
+        .about-highlights *::after {
+          box-sizing: border-box;
         }
 
         .about-highlights-container {
           width: 100%;
-          max-width: 1320px;
+          max-width: 1600px;
           margin: 0 auto;
-          padding: 0 65px;
+          padding: 0 4.5%;
           box-sizing: border-box;
         }
 
@@ -205,6 +210,7 @@ function AboutHighlights() {
 
         .about-welcome-content {
           flex: 1;
+          min-width: 0;
           padding: 2px 12px 2px 0;
 
           display: flex;
@@ -245,7 +251,7 @@ function AboutHighlights() {
           margin-top: 32px;
 
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 24px;
         }
 
@@ -254,6 +260,7 @@ function AboutHighlights() {
         ========================= */
 
         .about-blog-card {
+          min-width: 0;
           min-height: 165px;
           padding: 14px;
 
@@ -341,6 +348,7 @@ function AboutHighlights() {
         ========================= */
 
         .about-guide-card {
+          min-width: 0;
           min-height: 165px;
           padding: 14px 18px;
 
@@ -372,6 +380,7 @@ function AboutHighlights() {
         }
 
         .about-guide-content {
+          min-width: 0;
           display: flex;
           flex-direction: column;
           align-items: flex-start;
@@ -455,7 +464,7 @@ function AboutHighlights() {
           }
 
           .about-highlights-container {
-            padding: 0 40px;
+            padding: 0 4%;
           }
 
           .about-highlights-title {
@@ -570,6 +579,20 @@ function AboutHighlights() {
 
           .about-articles-heading h2 {
             font-size: 28px;
+          }
+        }
+
+        /* =========================
+           SMALL MOBILE
+        ========================= */
+
+        @media (max-width: 380px) {
+          .about-highlights-container {
+            padding: 0 15px;
+          }
+
+          .about-highlights-title {
+            font-size: 27px;
           }
         }
       `}</style>
