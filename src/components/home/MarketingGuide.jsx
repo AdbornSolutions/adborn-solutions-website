@@ -136,6 +136,15 @@ function MarketingGuide() {
           max-width: 145px;
           max-height: 75px;
           object-fit: contain;
+
+          /* LOGO HOVER ZOOM */
+          transform: scale(1);
+          transform-origin: center;
+          transition: transform 0.3s ease;
+        }
+
+        .logo-item:hover img {
+          transform: scale(1.15);
         }
 
         @keyframes logoScroll {
@@ -287,40 +296,34 @@ function MarketingGuide() {
           height: 100%;
 
           display: flex;
-          align-items: center;
-          justify-content: center;
+          align-items: stretch;
+          justify-content: stretch;
 
           z-index: 2;
-
-          overflow: visible;
+          overflow: hidden;
         }
 
         .guide-image {
           display: block;
 
-          width: 112%;
-          max-width: 620px;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          max-height: none;
 
-          height: auto;
-          max-height: 365px;
-
-          object-fit: contain;
+          object-fit: cover;
           object-position: center;
 
-          /* Exact tilted book positioning */
-          transform: rotate(-8deg);
+          transform: none;
+          margin: 0;
 
-          margin-left: -25px;
-          margin-top: -2px;
-
-          filter:
-            drop-shadow(0 12px 15px rgba(0, 0, 0, 0.28));
+          filter: none;
 
           transition: transform 0.35s ease;
         }
 
         .guide-image:hover {
-          transform: rotate(-6deg) scale(1.02);
+          transform: scale(1.03);
         }
 
         /* ==========================================
@@ -346,16 +349,23 @@ function MarketingGuide() {
             font-size: 34px;
           }
 
-          .guide-image {
-            width: 115%;
-            max-width: 530px;
-            max-height: 340px;
-            margin-left: -20px;
-          }
-
           .download-btn {
             font-size: 14px;
             padding: 0 18px;
+          }
+
+          .guide-image-wrapper {
+            width: 47%;
+          }
+
+          .guide-image {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            margin: 0;
+            transform: none;
           }
 
         }
@@ -420,10 +430,14 @@ function MarketingGuide() {
           }
 
           .guide-image {
-            width: 120%;
-            max-width: 440px;
-            max-height: 300px;
-            margin-left: -15px;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            object-position: center;
+            margin: 0;
+            transform: none;
           }
 
         }
@@ -470,7 +484,7 @@ function MarketingGuide() {
             flex-direction: column;
             align-items: center;
 
-            padding: 35px 20px 25px;
+            padding: 35px 20px 0;
           }
 
           .guide-text {
@@ -511,30 +525,32 @@ function MarketingGuide() {
             top: auto;
             right: auto;
 
-            width: 100%;
+            width: calc(100% + 40px);
             height: auto;
 
-            margin-top: 20px;
+            margin: 20px -20px 0;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
+            overflow: hidden;
           }
 
           .guide-image {
-            width: 115%;
-            max-width: 430px;
+            display: block;
+            width: 100%;
+            max-width: none;
 
-            max-height: none;
             height: auto;
+            max-height: none;
+
+            object-fit: cover;
+            object-position: center;
 
             margin: 0;
-
-            transform: rotate(-7deg);
+            transform: none;
           }
 
           .guide-image:hover {
-            transform: rotate(-7deg);
+            transform: none;
           }
 
         }
@@ -551,7 +567,7 @@ function MarketingGuide() {
           }
 
           .guide-content {
-            padding: 30px 15px 22px;
+            padding: 30px 15px 0;
           }
 
           .guide-text h2 {
@@ -568,11 +584,12 @@ function MarketingGuide() {
           }
 
           .guide-image-wrapper {
-            margin-top: 16px;
+            width: calc(100% + 30px);
+            margin: 16px -15px 0;
           }
 
           .guide-image {
-            width: 115%;
+            width: 100%;
           }
 
         }
@@ -587,8 +604,13 @@ function MarketingGuide() {
             animation: none;
           }
 
-          .guide-image {
+          .guide-image,
+          .logo-item img {
             transition: none;
+          }
+
+          .logo-item:hover img {
+            transform: none;
           }
 
         }
