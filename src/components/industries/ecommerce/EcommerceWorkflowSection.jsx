@@ -84,7 +84,7 @@ function EcommerceWorkflowSection() {
 
                 {/* Icon */}
                 <div className="workflow-icon">
-                  <Icon size={43} strokeWidth={1.4} />
+                  <Icon size={48} strokeWidth={1.4} />
                 </div>
 
                 {/* Title */}
@@ -107,7 +107,7 @@ function EcommerceWorkflowSection() {
       <style>{`
         .ecommerce-workflow-section {
           width: 100%;
-          padding: 45px 0 70px;
+          padding: 75px 0 95px;
           background: #000;
           color: #fff;
           box-sizing: border-box;
@@ -116,9 +116,9 @@ function EcommerceWorkflowSection() {
 
         .ecommerce-workflow-container {
           width: 100%;
-          max-width: 1100px;
+          max-width: 1320px;
           margin: 0 auto;
-          padding: 0 25px;
+          padding: 0 40px;
           box-sizing: border-box;
         }
 
@@ -126,25 +126,25 @@ function EcommerceWorkflowSection() {
 
         .ecommerce-workflow-heading {
           text-align: center;
-          margin-bottom: 40px;
+          margin-bottom: 60px;
         }
 
         .ecommerce-workflow-heading h2 {
           margin: 0;
           color: #fff;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 29px;
+          font-size: 36px;
           font-weight: 400;
-          line-height: 1.25;
+          line-height: 1.3;
         }
 
         .ecommerce-workflow-heading p {
-          margin: 15px 0 0;
+          margin: 20px 0 0;
           color: #929292;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 13px;
+          font-size: 15px;
           font-weight: 400;
-          line-height: 1.55;
+          line-height: 1.7;
         }
 
         /* Workflow List */
@@ -158,10 +158,10 @@ function EcommerceWorkflowSection() {
 
         .ecommerce-workflow-row {
           display: grid;
-          grid-template-columns: 100px 105px minmax(250px, 1fr) minmax(280px, 1fr);
+          grid-template-columns: 110px 110px minmax(280px, 1fr) minmax(320px, 1fr);
           align-items: center;
-          min-height: 97px;
-          padding: 12px 0;
+          min-height: 125px;
+          padding: 18px 0;
           border-bottom: 2px solid #dedede;
           box-sizing: border-box;
           transition: background 0.3s ease;
@@ -176,15 +176,15 @@ function EcommerceWorkflowSection() {
         .workflow-number {
           color: #858585;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 24px;
+          font-size: 29px;
           font-weight: 400;
         }
 
         /* Icon Circle */
 
         .workflow-icon {
-          width: 65px;
-          height: 65px;
+          width: 78px;
+          height: 78px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -207,56 +207,69 @@ function EcommerceWorkflowSection() {
         /* Title */
 
         .workflow-title {
-          padding: 0 10px;
+          padding: 0 15px;
         }
 
         .workflow-title h3 {
           margin: 0;
           color: #fff;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 16px;
+          font-size: 20px;
           font-weight: 400;
-          line-height: 1.4;
+          line-height: 1.45;
         }
 
         /* Description */
 
         .workflow-description {
-          padding-left: 10px;
+          padding-left: 15px;
         }
 
         .workflow-description p {
           margin: 0;
           color: #929292;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 12px;
+          font-size: 15px;
           font-weight: 400;
-          line-height: 1.6;
+          line-height: 1.7;
         }
 
         /* Tablet */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1000px) {
           .ecommerce-workflow-container {
             padding: 0 35px;
           }
 
+          .ecommerce-workflow-heading h2 {
+            font-size: 32px;
+          }
+
           .ecommerce-workflow-row {
-            grid-template-columns: 65px 80px minmax(190px, 1fr) minmax(200px, 1fr);
+            grid-template-columns: 70px 85px minmax(190px, 1fr) minmax(200px, 1fr);
+            min-height: 115px;
+          }
+
+          .workflow-number {
+            font-size: 23px;
           }
 
           .workflow-icon {
-            width: 60px;
-            height: 60px;
+            width: 65px;
+            height: 65px;
           }
 
           .workflow-icon svg {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
           }
 
           .workflow-title h3 {
-            font-size: 15px;
+            font-size: 17px;
+          }
+
+          .workflow-description p {
+            font-size: 13px;
           }
         }
 
@@ -264,7 +277,7 @@ function EcommerceWorkflowSection() {
 
         @media (max-width: 650px) {
           .ecommerce-workflow-section {
-            padding: 50px 0 55px;
+            padding: 55px 0 65px;
           }
 
           .ecommerce-workflow-container {
@@ -272,15 +285,17 @@ function EcommerceWorkflowSection() {
           }
 
           .ecommerce-workflow-heading {
-            margin-bottom: 32px;
+            margin-bottom: 38px;
           }
 
           .ecommerce-workflow-heading h2 {
-            font-size: 23px;
+            font-size: 26px;
+            line-height: 1.3;
           }
 
           .ecommerce-workflow-heading p {
-            font-size: 12px;
+            font-size: 13px;
+            line-height: 1.65;
           }
 
           .workflow-desktop-break {
@@ -289,24 +304,24 @@ function EcommerceWorkflowSection() {
 
           .ecommerce-workflow-row {
             grid-template-columns: 42px 65px 1fr;
-            column-gap: 8px;
-            row-gap: 10px;
-            min-height: 115px;
-            padding: 17px 0;
+            column-gap: 10px;
+            row-gap: 12px;
+            min-height: 125px;
+            padding: 20px 0;
           }
 
           .workflow-number {
-            font-size: 18px;
+            font-size: 20px;
           }
 
           .workflow-icon {
-            width: 55px;
-            height: 55px;
+            width: 58px;
+            height: 58px;
           }
 
           .workflow-icon svg {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
           }
 
           .workflow-title {
@@ -314,7 +329,8 @@ function EcommerceWorkflowSection() {
           }
 
           .workflow-title h3 {
-            font-size: 15px;
+            font-size: 17px;
+            line-height: 1.4;
           }
 
           .workflow-description {
@@ -323,7 +339,15 @@ function EcommerceWorkflowSection() {
           }
 
           .workflow-description p {
-            font-size: 12px;
+            font-size: 13px;
+            line-height: 1.65;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .workflow-icon,
+          .ecommerce-workflow-row {
+            transition: none;
           }
         }
       `}</style>

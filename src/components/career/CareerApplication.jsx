@@ -1,3 +1,4 @@
+
 import { BookOpen, Globe2 } from "lucide-react";
 
 function CareerApplication() {
@@ -5,30 +6,24 @@ function CareerApplication() {
     <section className="career-application">
       {/* ================= BENEFITS ================= */}
       <div className="career-benefits">
-        {/* Benefit 1 */}
         <div className="career-benefit">
           <div className="benefit-icon red-icon">
             <BookOpen size={38} strokeWidth={1.5} />
           </div>
-
           <h3>Learning Opportunities</h3>
         </div>
 
-        {/* Benefit 2 */}
         <div className="career-benefit">
           <div className="benefit-icon purple-icon">
             <Globe2 size={38} strokeWidth={1.5} />
           </div>
-
           <h3>Flexible Work Environment</h3>
         </div>
 
-        {/* Benefit 3 */}
         <div className="career-benefit">
           <div className="benefit-icon red-icon">
             <BookOpen size={38} strokeWidth={1.5} />
           </div>
-
           <h3>Referral Program</h3>
         </div>
       </div>
@@ -101,7 +96,6 @@ function CareerApplication() {
               <label>
                 First name<span>*</span>
               </label>
-
               <input type="text" />
             </div>
 
@@ -110,7 +104,6 @@ function CareerApplication() {
               <label>
                 Last name<span>*</span>
               </label>
-
               <input type="text" />
             </div>
 
@@ -119,7 +112,6 @@ function CareerApplication() {
               <label>
                 Phone number<span>*</span>
               </label>
-
               <input type="tel" />
             </div>
 
@@ -128,7 +120,6 @@ function CareerApplication() {
               <label>
                 Email<span>*</span>
               </label>
-
               <input type="email" />
             </div>
 
@@ -137,14 +128,12 @@ function CareerApplication() {
               <label>
                 Link your resume here<span>*</span>
               </label>
-
               <input type="url" />
             </div>
 
             {/* Portfolio */}
             <div className="career-field">
               <label>Link your portfolio here</label>
-
               <input type="url" />
             </div>
 
@@ -172,7 +161,6 @@ function CareerApplication() {
               <label>
                 What are your salary expectations?<span>*</span>
               </label>
-
               <input type="text" />
             </div>
 
@@ -181,15 +169,12 @@ function CareerApplication() {
               <label>
                 How soon can you start working in Adborn Solutions?<span>*</span>
               </label>
-
               <input type="text" />
             </div>
 
             {/* Submit */}
             <div className="career-submit-wrapper">
-              <button type="submit">
-                Submit
-              </button>
+              <button type="submit">Submit</button>
             </div>
 
           </form>
@@ -197,9 +182,7 @@ function CareerApplication() {
       </div>
 
       <style>{`
-        /* ==========================================
-           MAIN SECTION
-        ========================================== */
+        /* MAIN SECTION */
 
         .career-application {
           width: 100%;
@@ -210,9 +193,7 @@ function CareerApplication() {
           overflow: hidden;
         }
 
-        /* ==========================================
-           BENEFITS
-        ========================================== */
+        /* BENEFITS */
 
         .career-benefits {
           width: 100%;
@@ -273,9 +254,7 @@ function CareerApplication() {
           text-align: center;
         }
 
-        /* ==========================================
-           INTRO
-        ========================================== */
+        /* INTRO */
 
         .career-application-intro {
           width: 100%;
@@ -306,41 +285,35 @@ function CareerApplication() {
           color: #fff;
         }
 
-        /* ==========================================
-           FORM WRAPPER
-        ========================================== */
+        /* FORM WRAPPER - WIDTH REDUCED */
 
         .career-form-wrapper {
           width: 100%;
-          max-width: 1125px;
+          max-width: 1000px;
           margin: 0 auto;
           padding: 0 20px;
           box-sizing: border-box;
         }
 
-        /* ==========================================
-           WHITE FORM CARD
-        ========================================== */
+        /* WHITE FORM CARD */
 
         .career-form-card {
           width: 100%;
           background: #fff;
           color: #000;
           border-radius: 8px;
-          padding: 22px 38px 22px;
+          padding: 28px 42px 30px;
           box-sizing: border-box;
         }
 
-        /* ==========================================
-           LOGO
-        ========================================== */
+        /* LOGO */
 
         .career-form-logo {
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 5px;
-          margin-bottom: 20px;
+          margin-bottom: 24px;
         }
 
         .logo-circle {
@@ -379,26 +352,22 @@ function CareerApplication() {
           font-style: italic;
         }
 
-        /* ==========================================
-           DESCRIPTION
-        ========================================== */
+        /* DESCRIPTION */
 
         .career-form-description {
           width: 100%;
-          margin-bottom: 15px;
+          margin-bottom: 22px;
         }
 
         .career-form-description p {
           margin: 0;
           color: #111;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 13px;
-          line-height: 1.35;
+          font-size: 15px;
+          line-height: 1.5;
         }
 
-        /* ==========================================
-           FORM
-        ========================================== */
+        /* FORM */
 
         .career-form {
           width: 100%;
@@ -406,17 +375,17 @@ function CareerApplication() {
 
         .career-field {
           width: 100%;
-          margin-bottom: 12px;
+          margin-bottom: 16px;
         }
 
         .career-field label,
         .career-radio-field > label {
           display: block;
-          margin-bottom: 6px;
+          margin-bottom: 8px;
           color: #111;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 11px;
-          line-height: 1.2;
+          font-size: 14px;
+          line-height: 1.3;
           font-weight: 400;
         }
 
@@ -428,15 +397,15 @@ function CareerApplication() {
         .career-field input,
         .career-field select {
           width: 100%;
-          height: 34px;
-          padding: 5px 8px;
+          height: 40px;
+          padding: 7px 10px;
           border: 1px solid #c8c8c8;
           border-radius: 4px;
           outline: none;
           background: #fff;
           color: #111;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 13px;
+          font-size: 15px;
           box-sizing: border-box;
         }
 
@@ -449,56 +418,52 @@ function CareerApplication() {
           cursor: pointer;
         }
 
-        /* ==========================================
-           RADIO
-        ========================================== */
+        /* RADIO */
 
         .career-radio-field {
           width: 100%;
-          margin: 4px 0 14px;
+          margin: 5px 0 18px;
         }
 
         .radio-options {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 18px;
         }
 
         .radio-options label {
           display: flex;
           align-items: center;
-          gap: 4px;
+          gap: 6px;
           color: #111;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 11px;
+          font-size: 14px;
           cursor: pointer;
         }
 
         .radio-options input {
           margin: 0;
-          width: 11px;
-          height: 11px;
+          width: 14px;
+          height: 14px;
         }
 
-        /* ==========================================
-           SUBMIT
-        ========================================== */
+        /* SUBMIT */
 
         .career-submit-wrapper {
           display: flex;
           justify-content: center;
-          padding-top: 2px;
+          padding-top: 5px;
         }
 
         .career-submit-wrapper button {
-          width: 150px;
-          height: 37px;
+          width: 160px;
+          height: 42px;
           border: none;
           border-radius: 5px;
           background: #6239ee;
           color: #fff;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 12px;
+          font-size: 14px;
           font-weight: 600;
           cursor: pointer;
           transition:
@@ -511,9 +476,7 @@ function CareerApplication() {
           transform: translateY(-1px);
         }
 
-        /* ==========================================
-           TABLET
-        ========================================== */
+        /* TABLET */
 
         @media (max-width: 900px) {
           .career-benefits {
@@ -534,9 +497,7 @@ function CareerApplication() {
           }
         }
 
-        /* ==========================================
-           MOBILE
-        ========================================== */
+        /* MOBILE */
 
         @media (max-width: 650px) {
           .career-benefits {
@@ -582,11 +543,26 @@ function CareerApplication() {
           }
 
           .career-form-card {
-            padding: 20px 20px 25px;
+            padding: 22px 20px 25px;
           }
 
           .career-form-description p {
-            font-size: 12px;
+            font-size: 13px;
+          }
+
+          .career-field label,
+          .career-radio-field > label {
+            font-size: 13px;
+          }
+
+          .career-field input,
+          .career-field select {
+            height: 40px;
+            font-size: 14px;
+          }
+
+          .radio-options label {
+            font-size: 13px;
           }
         }
       `}</style>

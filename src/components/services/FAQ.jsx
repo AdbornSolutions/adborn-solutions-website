@@ -2,8 +2,7 @@
 import { useState } from "react";
 
 function FAQ() {
-  // First question is open by default
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   const faqs = [
     {
@@ -30,24 +29,14 @@ function FAQ() {
 
   return (
     <section className="faq-section">
-
-      {/* FAQ MAIN WRAPPER */}
       <div className="faq-wrapper">
-
-        {/* LEFT FAQ HEADING */}
+        {/* LEFT HEADING */}
         <div className="faq-title">
-          <h2>
-            Frequently
-            <br />
-            Asked
-            <br />
-            Questions
-          </h2>
+          <h2>Frequently Asked Questions</h2>
         </div>
 
-        {/* RIGHT FAQ ACCORDION */}
+        {/* RIGHT FAQ LIST */}
         <div className="faq-list">
-
           {faqs.map((faq, index) => (
             <div
               className={`faq-item ${
@@ -55,7 +44,6 @@ function FAQ() {
               }`}
               key={index}
             >
-
               <button
                 type="button"
                 className="faq-question"
@@ -69,7 +57,6 @@ function FAQ() {
                 </span>
               </button>
 
-              {/* ANSWER */}
               <div
                 className={`faq-answer ${
                   openIndex === index ? "show" : ""
@@ -79,17 +66,13 @@ function FAQ() {
                   <p>{faq.answer}</p>
                 </div>
               </div>
-
             </div>
           ))}
-
         </div>
-
       </div>
 
       {/* INDIA SECTION */}
       <div className="india-section">
-
         <h2>We work all over the India</h2>
 
         <p>
@@ -103,369 +86,237 @@ function FAQ() {
           ensuring that no matter where you are, our experts are always
           within reach.
         </p>
-
       </div>
 
       <style>{`
-
-        /* =====================================
-           MAIN SECTION
-        ===================================== */
-
         .faq-section {
           width: 100%;
-          background: #000000;
-          color: #ffffff;
-
-          padding: 50px 4.5% 60px;
-
-          box-sizing: border-box;
+          background: #000;
+          color: #fff;
+          padding: 55px 5% 60px;
           overflow: hidden;
+          box-sizing: border-box;
         }
 
-        /* =====================================
-           FAQ TWO COLUMN LAYOUT
-        ===================================== */
+        .faq-section * {
+          box-sizing: border-box;
+        }
 
+        /* MAIN FAQ LAYOUT */
         .faq-wrapper {
           width: 100%;
           max-width: 1320px;
-
           margin: 0 auto;
-
           display: grid;
-          grid-template-columns: 280px minmax(0, 1fr);
-          column-gap: 55px;
-
+          grid-template-columns: 370px minmax(0, 780px);
+          column-gap: 35px;
           align-items: start;
         }
 
-        /* =====================================
-           LEFT FAQ HEADING
-        ===================================== */
-
+        /* LEFT HEADING */
         .faq-title {
           width: 100%;
-          text-align: left;
+          min-width: 0;
         }
 
         .faq-title h2 {
-          margin: 0;
-
-          color: #ffffff;
-
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 32px;
-          line-height: 1.08;
+          font-family: Georgia, serif;
+          font-size: 25px;
+          line-height: 1.3;
           font-weight: 600;
-          letter-spacing: 0;
+          color: #fff;
+          margin: 0;
+          white-space: nowrap;
         }
 
-        /* =====================================
-           RIGHT FAQ LIST
-        ===================================== */
-
+        /* FAQ LIST */
         .faq-list {
           width: 100%;
+          max-width: 780px;
           min-width: 0;
         }
 
         .faq-item {
           width: 100%;
-          border-bottom: 1px solid #444444;
-          box-sizing: border-box;
+          border-bottom: 1px solid #383838;
         }
 
-        /* =====================================
-           QUESTION
-        ===================================== */
-
+        /* QUESTION */
         .faq-question {
           width: 100%;
-          min-height: 48px;
-
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-
-          padding: 11px 0;
-          margin: 0;
-
-          border: none;
-          outline: none;
+          padding: 12px 0;
           background: transparent;
-
-          color: #ffffff;
+          border: none;
+          color: #fff;
           text-align: left;
-
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 16px;
-          line-height: 1.35;
-          font-weight: 500;
-
           cursor: pointer;
-
-          transition: color 0.25s ease;
+          font-family: inherit;
+          font-size: 17px;
+          line-height: 1.4;
+          font-weight: 400;
         }
 
-        .faq-question:hover {
-          color: #dddddd;
+        .faq-question span:first-child {
+          min-width: 0;
         }
-
-        /* =====================================
-           PLUS / MINUS ICON
-        ===================================== */
 
         .faq-icon {
           flex-shrink: 0;
-          width: 20px;
-
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          color: #ffffff;
-
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 22px;
-          font-weight: 400;
+          font-size: 19px;
           line-height: 1;
-
-          margin-left: 12px;
-
-          transition: color 0.25s ease;
+          font-weight: 400;
         }
 
-        /* =====================================
-           ACTIVE FAQ PURPLE HIGHLIGHT
-        ===================================== */
-
-        .faq-item.active .faq-question {
-          color: #ffffff;
-        }
-
-        .faq-item.active .faq-icon {
-          color: #fdfdfd;
-        }
-
-        .faq-item.active .faq-question:hover {
-          color: #ffffff;
-        }
-
-        /* =====================================
-           FAQ ANSWER ANIMATION
-        ===================================== */
-
+        /* ANSWER */
         .faq-answer {
           display: grid;
           grid-template-rows: 0fr;
-
-          opacity: 0;
-
-          transition:
-            grid-template-rows 0.3s ease,
-            opacity 0.25s ease;
+          transition: grid-template-rows 0.3s ease;
         }
 
         .faq-answer.show {
           grid-template-rows: 1fr;
-          opacity: 1;
         }
 
         .faq-answer-inner {
-          min-height: 0;
           overflow: hidden;
         }
 
         .faq-answer p {
           margin: 0;
-          padding: 0 30px 0 0;
-
-          color: #cccccc;
-
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 14px;
-          line-height: 1.5;
-          font-weight: 400;
-
-          transition: color 0.25s ease;
-        }
-
-        /* Active answer colour */
-        .faq-item.active .faq-answer p {
-          color: #f5f5f5;
+          padding: 0 25px 0 0;
+          color: #d0d0d0;
+          font-size: 13px;
+          line-height: 1.6;
         }
 
         .faq-answer.show p {
           padding-bottom: 13px;
         }
 
-        /* =====================================
-           INDIA SECTION
-        ===================================== */
-
+        /* INDIA SECTION */
         .india-section {
           width: 100%;
-          max-width: 760px;
-
-          margin: 45px auto 0;
-
+          max-width: 650px;
+          margin: 42px auto 0;
           text-align: center;
-          box-sizing: border-box;
         }
 
         .india-section h2 {
-          margin: 0 0 12px;
-
-          color: #ffffff;
-
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 38px;
-          line-height: 1.2;
+          font-family: Georgia, serif;
+          font-size: 26px;
+          line-height: 1.3;
           font-weight: 400;
+          color: #fff;
+          margin: 0 0 14px;
         }
 
         .india-section p {
-          max-width: 730px;
-
-          margin: 0 auto 15px;
-
-          color: #cccccc;
-
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 15px;
-          line-height: 1.5;
-          font-weight: 400;
+          color: #d0d0d0;
+          font-size: 13px;
+          line-height: 1.6;
+          margin: 0 0 14px;
         }
 
-        .india-section p:last-child {
-          margin-bottom: 0;
-        }
-
-        /* =====================================
-           TABLET RESPONSIVE
-        ===================================== */
-
-        @media (max-width: 900px) {
-
-          .faq-section {
-            padding: 45px 4% 55px;
-          }
-
+        /* LAPTOP */
+        @media (max-width: 1200px) {
           .faq-wrapper {
-            grid-template-columns: 220px minmax(0, 1fr);
-            column-gap: 30px;
+            grid-template-columns: 330px minmax(0, 1fr);
+            column-gap: 28px;
           }
 
           .faq-title h2 {
-            font-size: 29px;
+            font-size: 23px;
           }
 
           .faq-question {
-            font-size: 15px;
+            font-size: 16px;
           }
-
-          .india-section {
-            margin-top: 40px;
-          }
-
         }
 
-        /* =====================================
-           MOBILE RESPONSIVE
-        ===================================== */
-
-        @media (max-width: 650px) {
-
+        /* TABLET */
+        @media (max-width: 900px) {
           .faq-section {
-            padding: 45px 20px 50px;
+            padding: 45px 5% 50px;
           }
 
           .faq-wrapper {
             grid-template-columns: 1fr;
-            gap: 22px;
-
-            max-width: 520px;
-            margin: 0 auto;
+            row-gap: 25px;
           }
 
-          /* HEADING CENTRE */
+          .faq-title {
+            text-align: left;
+          }
+
+          .faq-title h2 {
+            font-size: 26px;
+            white-space: normal;
+          }
+
+          .faq-list {
+            max-width: 100%;
+          }
+
+          .faq-question {
+            font-size: 16px;
+          }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+          .faq-section {
+            padding: 38px 5% 45px;
+          }
+
+          .faq-wrapper {
+            row-gap: 20px;
+          }
 
           .faq-title {
             text-align: center;
           }
 
           .faq-title h2 {
-            font-size: 30px;
-            line-height: 1.12;
-          }
-
-          .faq-title h2 br {
-            display: none;
-          }
-
-          /* FAQ CONTENT */
-
-          .faq-list {
-            width: 100%;
-            text-align: left;
+            font-size: 24px;
           }
 
           .faq-question {
-            min-height: 46px;
-            padding: 10px 0;
-
             font-size: 14px;
-            gap: 12px;
+            padding: 12px 0;
           }
 
           .faq-icon {
-            font-size: 21px;
+            font-size: 17px;
           }
 
           .faq-answer p {
-            font-size: 13px;
+            font-size: 12px;
             padding-right: 15px;
           }
 
-          .faq-answer.show p {
-            padding-bottom: 12px;
-          }
-
-          /* INDIA CONTENT */
-
           .india-section {
-            max-width: 520px;
-            margin: 42px auto 0;
-            padding: 0;
+            max-width: 100%;
+            margin-top: 35px;
           }
 
           .india-section h2 {
-            font-size: 29px;
-            margin-bottom: 12px;
+            font-size: 23px;
           }
 
           .india-section p {
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 13px;
+            font-size: 12px;
           }
-
         }
 
-        /* =====================================
-           SMALL MOBILE
-        ===================================== */
-
+        /* SMALL MOBILE */
         @media (max-width: 380px) {
-
-          .faq-section {
-            padding: 40px 16px 45px;
-          }
-
           .faq-title h2 {
-            font-size: 27px;
+            font-size: 22px;
           }
 
           .faq-question {
@@ -473,13 +324,10 @@ function FAQ() {
           }
 
           .india-section h2 {
-            font-size: 26px;
+            font-size: 21px;
           }
-
         }
-
       `}</style>
-
     </section>
   );
 }

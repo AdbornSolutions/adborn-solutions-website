@@ -2,7 +2,7 @@
 
 import { Quote } from "lucide-react";
 
-import guideImage from "../../../assets/images/marketing-growth-guide.jpg";
+import guideImage from "../../../assets/images/adbornimgbook.png";
 import guidePdf from "../../../assets/downloads/marketing-growth-guide.pdf";
 
 function SoftwareChallengesSection() {

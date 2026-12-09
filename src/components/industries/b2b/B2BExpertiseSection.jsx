@@ -57,7 +57,6 @@ function B2BExpertiseSection() {
 
         {/* THREE VERTICAL CARDS */}
         <div className="b2b-expertise-grid">
-
           {expertiseCards.map((card, index) => (
             <div
               className={`b2b-expertise-card card-${index + 1} ${
@@ -88,14 +87,13 @@ function B2BExpertiseSection() {
                 {card.subtitle}
               </div>
 
-              {/* DESCRIPTION - SHOW ON HOVER */}
+              {/* DESCRIPTION */}
               <div className="b2b-expertise-description">
                 <p>{card.description}</p>
               </div>
 
             </div>
           ))}
-
         </div>
       </div>
 
@@ -166,6 +164,7 @@ function B2BExpertiseSection() {
           font-size: 23px;
           line-height: 1.55;
           font-weight: 700;
+          transition: transform 0.45s ease;
         }
 
         .card-1 .b2b-expertise-title {
@@ -191,6 +190,7 @@ function B2BExpertiseSection() {
           font-size: 16px;
           line-height: 1.6;
           font-weight: 400;
+          transition: transform 0.45s ease;
         }
 
         .card-1 .b2b-expertise-subtitle {
@@ -205,7 +205,7 @@ function B2BExpertiseSection() {
           top: calc(30% + 78px);
         }
 
-        /* HIDDEN DESCRIPTION */
+        /* DESCRIPTION - HIDDEN INITIALLY */
 
         .b2b-expertise-description {
           position: absolute;
@@ -221,19 +221,35 @@ function B2BExpertiseSection() {
           pointer-events: none;
         }
 
+        /* REDUCED GAP BETWEEN SUBTITLE AND PARAGRAPH */
+
         .card-1 .b2b-expertise-description {
-          top: calc(50% + 145px);
+          top: calc(50% + 72px);
         }
 
         .card-2 .b2b-expertise-description {
-          top: calc(40% + 120px);
+          top: calc(40% + 72px);
         }
 
         .card-3 .b2b-expertise-description {
-          top: calc(30% + 105px);
+          top: calc(30% + 72px);
         }
 
-        /* SHOW DESCRIPTION ON HOVER / FOCUS / TAP */
+        /* HOVER - HEADING AND SUBTITLE MOVE UP */
+
+        .b2b-expertise-card:hover .b2b-expertise-title,
+        .b2b-expertise-card:focus .b2b-expertise-title,
+        .b2b-expertise-card.active .b2b-expertise-title {
+          transform: translateY(-70px);
+        }
+
+        .b2b-expertise-card:hover .b2b-expertise-subtitle,
+        .b2b-expertise-card:focus .b2b-expertise-subtitle,
+        .b2b-expertise-card.active .b2b-expertise-subtitle {
+          transform: translateY(-70px);
+        }
+
+        /* PARAGRAPH APPEARS BELOW SUBTITLE */
 
         .b2b-expertise-card:hover .b2b-expertise-description,
         .b2b-expertise-card:focus .b2b-expertise-description,
@@ -346,15 +362,26 @@ function B2BExpertiseSection() {
             font-size: 14px;
           }
 
+          /* MOBILE PARAGRAPH GAP REDUCED */
+
           .card-1 .b2b-expertise-description,
           .card-2 .b2b-expertise-description,
           .card-3 .b2b-expertise-description {
-            top: calc(20% + 135px);
+            top: calc(20% + 85px);
           }
 
           .b2b-expertise-description {
             left: 15px;
             right: 15px;
+          }
+
+          .b2b-expertise-card:hover .b2b-expertise-title,
+          .b2b-expertise-card:focus .b2b-expertise-title,
+          .b2b-expertise-card.active .b2b-expertise-title,
+          .b2b-expertise-card:hover .b2b-expertise-subtitle,
+          .b2b-expertise-card:focus .b2b-expertise-subtitle,
+          .b2b-expertise-card.active .b2b-expertise-subtitle {
+            transform: translateY(-45px);
           }
 
           .b2b-expertise-description p {
@@ -364,7 +391,9 @@ function B2BExpertiseSection() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .b2b-expertise-description {
+          .b2b-expertise-description,
+          .b2b-expertise-title,
+          .b2b-expertise-subtitle {
             transition: none;
           }
         }
