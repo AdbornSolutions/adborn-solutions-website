@@ -148,7 +148,7 @@ export default function CareerHero() {
         @media (max-width: 600px) {
           section {
             min-height: 620px;
-            padding-top: 45px;
+            padding-top: 70px;
           }
 
           section > div:first-child {

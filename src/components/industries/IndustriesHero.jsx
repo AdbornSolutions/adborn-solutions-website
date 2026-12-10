@@ -641,7 +641,7 @@ function IndustriesHero() {
 
         @media (max-width: 760px) {
           .industries-hero {
-            padding: 75px 0 65px;
+            padding: 94px 0 65px;
           }
 
           .industries-hero-container {
@@ -675,7 +675,7 @@ function IndustriesHero() {
 
         @media (max-width: 480px) {
           .industries-hero {
-            padding: 60px 0;
+            padding: 79px 0 60px;
           }
 
           .industries-hero-container {

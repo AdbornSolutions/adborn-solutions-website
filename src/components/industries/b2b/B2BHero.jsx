@@ -234,7 +234,7 @@ function B2BHero() {
         @media (max-width: 700px) {
           .b2b-hero {
             min-height: auto;
-            padding: 55px 0 55px;
+            padding: 80px 0 55px;
           }
 
           .b2b-hero-container {

@@ -255,7 +255,7 @@ function WebDevelopmentHero() {
 
           .webdev-hero {
             min-height: auto;
-            padding: 45px 6% 60px;
+            padding: 84px 6% 60px;
           }
 
           .webdev-hero-container {

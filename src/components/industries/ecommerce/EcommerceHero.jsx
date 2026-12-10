@@ -209,7 +209,7 @@ function EcommerceHero() {
 
           .ecommerce-hero-section {
             min-height: auto;
-            padding: 45px 0 45px;
+            padding: 80px 0 45px;
           }
 
           .ecommerce-hero-container {
