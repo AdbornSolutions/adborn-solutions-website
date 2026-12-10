@@ -114,6 +114,33 @@ const HeroSection = () => {
           display: block;
         }
 
+        @media (min-width: 1101px) {
+          .hero-visual {
+            width: 1150px;
+            height: 720px;
+          }
+
+          .hero-visual img {
+            animation: hero-background-motion 9s ease-in-out infinite;
+          }
+
+          @keyframes hero-background-motion {
+            0%, 100% {
+              transform: scale(1) translateY(0);
+            }
+
+            50% {
+              transform: scale(1.035) translateY(-6px);
+            }
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-visual img {
+            animation: none !important;
+          }
+        }
+
 
         /* =========================================
            CONTENT WRAPPER

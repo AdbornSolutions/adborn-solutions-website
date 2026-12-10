@@ -39,7 +39,7 @@ function App() {
         {/* Navbar */}
         <Navbar />
 
-        <main>
+        <main className="site-main">
           <Routes>
 
             {/* Home */}

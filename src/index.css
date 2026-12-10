@@ -15,3 +15,106 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/*
+ * Global layout and spacing tokens
+ * Control shared spacing for all pages from this file.
+ */
+:root {
+  --layout-max-width: 1320px;
+  --layout-gutter-desktop: 55px;
+  --layout-gutter-tablet: 35px;
+  --layout-gutter-mobile: 20px;
+
+  --section-space-desktop: 80px;
+  --section-space-tablet: 65px;
+  --section-space-mobile: 48px;
+  --section-space-y-desktop: 90px;
+  --section-space-y-tablet: 70px;
+  --section-space-y-mobile: 55px;
+
+  --hero-space-desktop: 110px;
+  --hero-space-tablet: 100px;
+  --hero-space-mobile: 64px;
+
+  --cta-space-top-desktop: 35px;
+  --cta-space-bottom-desktop: 70px;
+  --cta-space-top-mobile: 30px;
+  --cta-space-bottom-mobile: 60px;
+
+  --footer-space-top-desktop: 55px;
+  --footer-space-bottom-desktop: 75px;
+  --footer-space-top-mobile: 45px;
+  --footer-space-bottom-mobile: 50px;
+
+  --contact-space-top-desktop: 105px;
+  --contact-space-bottom-desktop: 48px;
+  --contact-space-top-tablet: 90px;
+  --contact-space-bottom-tablet: 55px;
+  --contact-space-top-mobile: 75px;
+  --contact-space-bottom-mobile: 60px;
+}
+
+.site-container {
+  width: calc(100% - (var(--layout-gutter-desktop) * 2));
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.site-section {
+  padding-block: var(--section-space-y-desktop);
+  box-sizing: border-box;
+}
+
+.site-section--compact {
+  padding-block: var(--section-space-desktop);
+}
+
+.site-section--hero {
+  padding-block: var(--hero-space-desktop) var(--section-space-y-desktop);
+}
+
+.site-section--cta {
+  padding-block: var(--cta-space-top-desktop) var(--cta-space-bottom-desktop);
+}
+
+@media (max-width: 1000px) {
+  .site-container {
+    width: calc(100% - (var(--layout-gutter-tablet) * 2));
+  }
+
+  .site-section {
+    padding-block: var(--section-space-y-tablet);
+  }
+
+  .site-section--compact {
+    padding-block: var(--section-space-tablet);
+  }
+
+  .site-section--hero {
+    padding-block: var(--hero-space-tablet) var(--section-space-y-tablet);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-container {
+    width: calc(100% - (var(--layout-gutter-mobile) * 2));
+  }
+
+  .site-section {
+    padding-block: var(--section-space-y-mobile);
+  }
+
+  .site-section--compact {
+    padding-block: var(--section-space-mobile);
+  }
+
+  .site-section--hero {
+    padding-block: var(--hero-space-mobile) var(--section-space-y-mobile);
+  }
+
+  .site-section--cta {
+    padding-block: var(--cta-space-top-mobile) var(--cta-space-bottom-mobile);
+  }
+}

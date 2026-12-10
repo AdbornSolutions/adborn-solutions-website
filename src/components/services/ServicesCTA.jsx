@@ -206,7 +206,7 @@ function ServicesCTA() {
           background: #000000;
           color: #ffffff;
           font-family: Arial, Helvetica, sans-serif;
-          padding: 35px 0 70px;
+          padding: var(--cta-space-top-desktop) 0 var(--cta-space-bottom-desktop);
         }
 
         .cta-container {
@@ -560,7 +560,7 @@ function ServicesCTA() {
         @media (max-width: 800px) {
 
           .cta-section {
-            padding: 30px 0 60px;
+            padding: var(--cta-space-top-mobile) 0 var(--cta-space-bottom-mobile);
           }
 
           .cta-container {

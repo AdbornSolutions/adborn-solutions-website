@@ -105,7 +105,7 @@ function Footer() {
           display: grid;
           grid-template-columns: 2.2fr 3.8fr 2fr 2fr;
           column-gap: 60px;
-          padding: 55px 0 75px;
+          padding: var(--footer-space-top-desktop) 0 var(--footer-space-bottom-desktop);
           align-items: start;
           box-sizing: border-box;
         }
@@ -208,7 +208,7 @@ function Footer() {
             display: grid;
             grid-template-columns: 1fr;
             gap: 40px;
-            padding: 45px 0 50px;
+            padding: var(--footer-space-top-mobile) 0 var(--footer-space-bottom-mobile);
           }
 
           .footer-logo {
