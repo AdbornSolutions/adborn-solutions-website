@@ -173,10 +173,10 @@ function PainPoints() {
           cursor: pointer;
 
           transition:
-            border-color 0.25s ease,
-            box-shadow 0.25s ease,
-            transform 0.25s ease,
-            background 0.25s ease;
+            border-color 0.45s ease,
+            box-shadow 0.45s ease,
+            transform 0.45s ease,
+            background 0.45s ease;
         }
 
         /* Active / Hover card */

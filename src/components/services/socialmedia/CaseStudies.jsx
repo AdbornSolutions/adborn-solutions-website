@@ -77,7 +77,7 @@ function CaseStudies() {
 
         {/* CTA */}
         <div className="case-studies-cta">
-          <a href="#contact" className="journey-button">
+          <a href="/contact" className="journey-button">
             Start Your SMM Journey
           </a>
         </div>

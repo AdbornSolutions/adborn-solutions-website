@@ -18,7 +18,7 @@ function SocialMediaHero() {
 
           <div className="subscription-text">
             With one simple{" "}
-            <a href="#subscription">
+            <a href="/contact">
               Subscription
             </a>
           </div>
@@ -31,7 +31,7 @@ function SocialMediaHero() {
           <div className="hero-bottom">
 
             <a
-              href="#free-audit"
+              href="/contact"
               className="audit-button"
             >
               Unlock Your Free Audit
