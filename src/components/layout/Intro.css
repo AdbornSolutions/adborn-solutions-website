@@ -1,0 +1,213 @@
+.adborn-intro {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #030106;
+  animation: adborn-intro-exit 4.8s ease-in-out forwards;
+}
+
+body.adborn-intro-active .navbar {
+  visibility: hidden;
+}
+
+.adborn-intro__ambience {
+  position: absolute;
+  inset: -35%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(111 31 201 / 25%), transparent 32%),
+    radial-gradient(ellipse at 18% 70%, rgb(83 28 161 / 15%), transparent 34%),
+    radial-gradient(ellipse at 82% 28%, rgb(132 38 203 / 13%), transparent 30%);
+  filter: blur(26px);
+  animation: adborn-intro-reveal 4.8s ease-out forwards,
+    adborn-intro-drift 9s ease-in-out infinite alternate;
+}
+
+.adborn-intro__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(88vw, 560px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.adborn-intro__emblem {
+  position: relative;
+  display: grid;
+  width: clamp(245px, 67vw, 410px);
+  aspect-ratio: 1.45;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.82);
+  animation: adborn-intro-logo 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 0.35s
+    forwards;
+}
+
+.adborn-intro__ring {
+  position: absolute;
+  width: min(72%, 268px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(187 110 255 / 62%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px rgb(143 64 255 / 72%),
+    inset 0 0 20px rgb(144 65 255 / 24%),
+    0 0 70px rgb(122 45 255 / 40%);
+  animation: adborn-intro-ring 4s linear 1.2s infinite;
+}
+
+.adborn-intro__ring::before,
+.adborn-intro__ring::after {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgb(177 95 255 / 24%);
+  border-radius: inherit;
+  content: "";
+}
+
+.adborn-intro__ring::after {
+  inset: -8px;
+  border-color: rgb(154 82 255 / 18%);
+}
+
+.adborn-intro__logo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 18px rgb(152 81 255 / 30%));
+}
+
+.adborn-intro__name {
+  margin: -2px 0 0;
+  color: #fff;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: adborn-intro-text 0.65s ease-out 1.45s forwards;
+}
+
+.adborn-intro__tagline {
+  margin: 13px 0 0;
+  color: rgb(233 218 255 / 82%);
+  font-size: clamp(0.82rem, 2.6vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: adborn-intro-text 0.65s ease-out 2.05s forwards;
+}
+
+.adborn-intro__progress {
+  width: min(180px, 48vw);
+  height: 2px;
+  margin-top: 40px;
+  overflow: hidden;
+  background: rgb(191 156 229 / 20%);
+  opacity: 0;
+  animation: adborn-intro-progress-show 0.4s ease-out 0.45s forwards;
+}
+
+.adborn-intro__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #7a24dd, #e1baff, #9b42ff);
+  box-shadow: 0 0 12px #a855f7;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: adborn-intro-progress 3.8s cubic-bezier(0.65, 0, 0.35, 1) 0.65s
+    forwards;
+}
+
+.adborn-intro__wave {
+  position: absolute;
+  z-index: 2;
+  right: -25%;
+  bottom: -50%;
+  left: -25%;
+  height: 45%;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 100%, #6720b5, #35105f 30%, transparent 72%);
+  filter: blur(12px);
+  opacity: 0;
+  transform: scaleX(0.7);
+  animation: adborn-intro-wave 1.25s ease-in 3.25s forwards;
+}
+
+@keyframes adborn-intro-reveal {
+  0% { opacity: 0; transform: scale(0.88); }
+  18%, 72% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes adborn-intro-drift {
+  to { translate: 2% -2%; }
+}
+
+@keyframes adborn-intro-logo {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes adborn-intro-text {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes adborn-intro-ring {
+  to { rotate: 360deg; }
+}
+
+@keyframes adborn-intro-progress-show {
+  to { opacity: 1; }
+}
+
+@keyframes adborn-intro-progress {
+  to { transform: scaleX(1); }
+}
+
+@keyframes adborn-intro-wave {
+  0% { bottom: -50%; opacity: 0; transform: scaleX(0.7); }
+  35% { opacity: 0.9; }
+  100% { bottom: 65%; opacity: 0; transform: scaleX(1.4); }
+}
+
+@keyframes adborn-intro-exit {
+  0%, 82% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 480px) {
+  .adborn-intro__content {
+    width: 92vw;
+  }
+
+  .adborn-intro__emblem {
+    width: 82vw;
+  }
+
+  .adborn-intro__ring {
+    width: 67%;
+  }
+
+  .adborn-intro__tagline {
+    letter-spacing: 0.09em;
+  }
+
+  .adborn-intro__progress {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adborn-intro {
+    display: none;
+    animation: none;
+  }
+}

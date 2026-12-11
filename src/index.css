@@ -16,6 +16,29 @@ body {
   box-sizing: border-box;
 }
 
+html[data-scroll-reveal-enabled="true"] [data-scroll-reveal="true"] {
+  opacity: 0;
+  translate: 0 35px;
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--scroll-reveal-delay, 0ms);
+}
+
+html[data-scroll-reveal-enabled="true"]
+  [data-scroll-reveal="true"][data-scroll-reveal-visible="true"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-scroll-reveal-enabled="true"] [data-scroll-reveal="true"] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
 /*
  * Global layout and spacing tokens
  * Control shared spacing for all pages from this file.

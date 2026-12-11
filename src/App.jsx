@@ -4,6 +4,10 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import ErrorBoundary from "./components/common/ErrorBoundary";
+import Intro from "./components/layout/Intro";
+import CursorTrail from "./components/layout/CursorTrail";
+import BackToTopButton from "./components/layout/BackToTopButton";
+import ScrollReveal from "./components/layout/ScrollReveal";
 
 import Home from "./pages/Home";
 import ServicesPage from "./pages/Services";
@@ -33,6 +37,11 @@ function App() {
   return (
     <ErrorBoundary>
       <>
+        <CursorTrail />
+        <Intro />
+        <BackToTopButton />
+        <ScrollReveal />
+
         {/* Scroll to top whenever route changes */}
         <ScrollToTop />
 
