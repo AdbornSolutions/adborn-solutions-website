@@ -141,3 +141,267 @@ html[data-scroll-reveal-enabled="true"]
     padding-block: var(--cta-space-top-mobile) var(--cta-space-bottom-mobile);
   }
 }
+
+/* Homepage-only sizing: scoped to preserve every other route. */
+.home-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.home-page section {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 901px) {
+  .home-page .hero-content {
+    max-width: 1500px;
+    width: calc(100% - 96px);
+  }
+
+  .home-page .hero-visual {
+    width: min(1320px, 78vw);
+  }
+
+  .home-page .guide-container {
+    width: calc(100% - 96px);
+    max-width: 1500px;
+  }
+
+  .home-page .pain-points-container,
+  .home-page .standard-container {
+    width: calc(100% - 96px);
+    max-width: 1320px;
+  }
+
+  .home-page .standard-grid {
+    gap: 28px;
+  }
+
+  .home-page .standard-card {
+    min-height: 200px;
+  }
+
+  .home-page .pain-points-grid {
+    gap: 24px;
+  }
+
+  .home-page .pain-point-card {
+    min-height: 205px;
+  }
+
+  .home-page .org-chart {
+    max-width: 1320px;
+  }
+
+  .home-page .why-container {
+    width: calc(100% - 96px);
+    max-width: 1320px;
+  }
+
+  .home-page .why-cards,
+  .home-page .why-card {
+    height: 410px;
+  }
+
+  .home-page .services-container {
+    width: calc(100% - 96px);
+    max-width: 1320px;
+  }
+
+  .home-page .service-slide {
+    padding-inline: 12px;
+  }
+
+  .home-page .service-card {
+    height: 230px;
+  }
+
+  .home-page .marketing-services-container {
+    width: calc(100% - 96px);
+    max-width: 1320px;
+  }
+
+  .home-page .marketing-services-grid {
+    column-gap: 48px;
+  }
+
+  .home-page .marketing-service-card {
+    min-height: 160px;
+  }
+
+  .home-page .marketing-service-description {
+    max-width: 520px;
+  }
+
+  .home-page .case-studies-wrapper {
+    width: calc(100% - 96px);
+    max-width: 1500px;
+  }
+
+  .home-page .case-study-card {
+    min-height: 280px;
+  }
+
+  .home-page .case-image-wrapper {
+    width: 390px;
+    height: 230px;
+  }
+
+  .home-page .pricing-container {
+    width: calc(100% - 96px);
+    max-width: 1320px;
+  }
+
+  .home-page .plans-grid {
+    gap: 24px;
+  }
+
+  .home-page .plan-card {
+    min-height: 230px;
+  }
+
+  .home-page .subscription-workflow {
+    padding-inline: 48px;
+  }
+
+  .home-page .workflow-header {
+    max-width: 1320px;
+  }
+
+  .home-page .workflow-row {
+    min-height: 145px;
+  }
+
+  .home-page .faq-wrapper {
+    max-width: 1500px;
+    grid-template-columns: 390px minmax(0, 1fr);
+  }
+
+  .home-page .faq-list {
+    max-width: none;
+  }
+
+  .home-page .cta-container {
+    width: calc(100% - 96px);
+    max-width: 1500px;
+  }
+
+  .home-page .cta-form-card {
+    width: 460px;
+    min-width: 460px;
+  }
+
+  .home-page .footer-container {
+    width: calc(100% - 96px);
+    max-width: 1500px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .home-page .hero-content,
+  .home-page .guide-container,
+  .home-page .pain-points-container,
+  .home-page .standard-container,
+  .home-page .why-container,
+  .home-page .services-container,
+  .home-page .marketing-services-container,
+  .home-page .case-studies-wrapper,
+  .home-page .pricing-container,
+  .home-page .cta-container,
+  .home-page .footer-container {
+    width: calc(100% - 70px);
+  }
+
+  .home-page .hero-content {
+    max-width: 1020px;
+  }
+
+  .home-page .why-cards,
+  .home-page .why-card {
+    height: 360px;
+  }
+
+  .home-page .subscription-workflow {
+    padding-inline: 35px;
+  }
+
+  .home-page .faq-wrapper {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .home-page .hero-content {
+    width: 100%;
+  }
+
+  .home-page .guide-container,
+  .home-page .pain-points-container,
+  .home-page .standard-container,
+  .home-page .why-container,
+  .home-page .services-container,
+  .home-page .marketing-services-container,
+  .home-page .pricing-container,
+  .home-page .cta-container {
+    width: calc(100% - 60px);
+  }
+
+  .home-page .case-studies-wrapper {
+    width: calc(100% - 40px);
+  }
+
+  .home-page .why-cards,
+  .home-page .why-card {
+    height: 330px;
+  }
+
+  .home-page .service-card {
+    height: 220px;
+  }
+
+  .home-page .case-image-wrapper {
+    max-width: 420px;
+  }
+
+  .home-page .subscription-workflow {
+    padding-inline: 30px;
+  }
+
+  .home-page .footer-container {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-page .guide-container,
+  .home-page .pain-points-container,
+  .home-page .standard-container,
+  .home-page .why-container,
+  .home-page .services-container,
+  .home-page .marketing-services-container,
+  .home-page .pricing-container,
+  .home-page .cta-container,
+  .home-page .footer-container {
+    width: calc(100% - 30px);
+  }
+
+  .home-page .why-cards,
+  .home-page .why-card {
+    height: 280px;
+  }
+
+  .home-page .service-card {
+    height: auto;
+  }
+
+  .home-page .case-studies-wrapper {
+    width: calc(100% - 24px);
+  }
+
+  .home-page .subscription-workflow {
+    padding-inline: 20px;
+  }
+}

@@ -11,8 +11,7 @@ import seoImage from "../../assets/images/about/portfolio/seo.jpg";
 import metaAdsImage from "../../assets/images/about/portfolio/meta-ads.jpg";
 
 function PortfolioSection() {
-  // Replace with your existing portfolio website URL
-  const portfolioWebsiteUrl = "/";
+  const portfolioWebsiteUrl = "https://adbornadvancenew.vercel.app/";
 
   const portfolioItems = [
     {

@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import logo from "../../assets/images/adbornbgremovelogo.png";
 
 function Footer() {
+  const portfolioUrl = "https://adbornadvancenew.vercel.app/";
+
   return (
     <footer className="footer">
       <div className="footer-top-border" />
@@ -23,7 +25,7 @@ function Footer() {
             <ul>
               <li><Link to="/services">Our Services</Link></li>
               <li><Link to="/services/social-media">Social Media</Link></li>
-              <li><Link to="/portfolio/ui-ux-design">UiUx</Link></li>
+              <li><a href={portfolioUrl} target="_blank" rel="noopener noreferrer">UiUx</a></li>
               <li><Link to="/services/seo">SEO</Link></li>
               <li><Link to="/services">Email Marketing</Link></li>
               <li><Link to="/services">Video Production</Link></li>
@@ -35,7 +37,7 @@ function Footer() {
               <li><Link to="/industries">Industries</Link></li>
               <li><Link to="/industries/ecommerce">Ecommerce</Link></li>
               <li><Link to="/industries/b2b">B2B</Link></li>
-              <li><Link to="/portfolio/ui-ux-design">Web Design</Link></li>
+              <li><a href={portfolioUrl} target="_blank" rel="noopener noreferrer">Web Design</a></li>
               <li><Link to="/industries/software">Software Development</Link></li>
               <li><Link to="/services">Paid Media</Link></li>
             </ul>
@@ -48,7 +50,7 @@ function Footer() {
 
           <ul>
             <li><Link to="/about">About us</Link></li>
-            <li><Link to="/portfolio/ui-ux-design">Success Stories</Link></li>
+            <li><a href={portfolioUrl} target="_blank" rel="noopener noreferrer">Success Stories</a></li>
             <li><Link to="/ourpeople">Our people</Link></li>
             <li><Link to="/pricing">Pricing</Link></li>
             <li><Link to="/contact">Affiliate Program</Link></li>
@@ -56,7 +58,7 @@ function Footer() {
             <li><Link to="/blog">Blog</Link></li>
             <li><Link to="/career">Careers</Link></li>
             <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/portfolio/ui-ux-design">Portfolio</Link></li>
+            <li><a href={portfolioUrl} target="_blank" rel="noopener noreferrer">Portfolio</a></li>
           </ul>
         </div>
 

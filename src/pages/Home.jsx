@@ -1,5 +1,4 @@
 
-import Navbar from "../components/layout/Navbar";
 import HomeHero from "../components/home/HomeHero";
 import MarketingGuide from "../components/home/MarketingGuide";
 import PainPoints from "../components/home/PainPoints";
@@ -18,9 +17,7 @@ import Footer from "../components/layout/Footer";
 
 function Home() {
   return (
-    <>
-      <Navbar />
-
+    <div className="home-page">
       <main>
         {/* 1. Hero Section */}
         <HomeHero />
@@ -60,7 +57,7 @@ function Home() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

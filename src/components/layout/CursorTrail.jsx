@@ -56,8 +56,8 @@ function CursorTrail() {
           Math.abs(targetX - cursorX) > 0.2 ||
           Math.abs(targetY - cursorY) > 0.2;
 
-        const outerRadius = hoveringInteractive ? 18 : 12;
-        const dotRadius = hoveringInteractive ? 5 : 3.5;
+        const outerRadius = hoveringInteractive ? 30 : 24;
+        const dotRadius = hoveringInteractive ? 9 : 7;
         context.beginPath();
         context.arc(cursorX, cursorY, outerRadius, 0, Math.PI * 2);
         context.strokeStyle = hoveringInteractive
