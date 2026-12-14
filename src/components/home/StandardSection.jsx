@@ -125,15 +125,79 @@ function StandardSection() {
         ===================================== */
 
         .standard-section {
-          width: 100%;
+          width: 100vw;
+          margin-left: calc(50% - 50vw);
           background: #000000;
           color: #ffffff;
 
-          padding: 75px 0 100px;
+          min-height: 760px;
+          padding: 100px 0 120px;
 
           position: relative;
           overflow: hidden;
           box-sizing: border-box;
+        }
+
+        @media (min-width: 1440px) {
+          .standard-section {
+            min-height: 920px;
+            padding: 140px 0 160px;
+          }
+
+          .standard-heading {
+            margin-bottom: 64px;
+          }
+
+          .standard-heading h2 {
+            font-size: 52px;
+          }
+
+          .standard-grid {
+            gap: 52px;
+          }
+
+          .standard-card {
+            min-height: 250px;
+            padding: 40px 32px;
+          }
+
+          .card-number {
+            font-size: 30px;
+          }
+
+          .card-title {
+            font-size: 21px;
+          }
+
+          .standard-card p {
+            font-size: 16px;
+            max-width: 360px;
+          }
+        }
+
+        @media (min-width: 1920px) {
+          .standard-section {
+            min-height: 1040px;
+            padding: 170px 0 190px;
+          }
+
+          .standard-container {
+            padding-right: 7vw;
+            padding-left: 7vw;
+          }
+
+          .standard-heading h2 {
+            font-size: 60px;
+          }
+
+          .standard-grid {
+            gap: 64px;
+          }
+
+          .standard-card {
+            min-height: 290px;
+            padding: 48px 38px;
+          }
         }
 
         /* PURPLE BACKGROUND GLOW */
@@ -166,10 +230,11 @@ function StandardSection() {
         ===================================== */
 
         .standard-container {
-          width: calc(100% - 120px);
-          max-width: 1168px;
+          width: 100%;
+          max-width: none;
 
-          margin: 0 auto;
+          margin: 0;
+          padding: 0 clamp(20px, 5vw, 80px);
 
           position: relative;
           z-index: 1;
@@ -253,9 +318,9 @@ function StandardSection() {
         ===================================== */
 
         .standard-card {
-          min-height: 180px;
+          min-height: 210px;
 
-          padding: 25px 20px;
+          padding: 32px 24px;
 
           box-sizing: border-box;
 
@@ -351,11 +416,13 @@ function StandardSection() {
         @media (max-width: 900px) {
 
           .standard-section {
-            padding: 65px 0 80px;
+            min-height: 700px;
+            padding: 85px 0 100px;
           }
 
           .standard-container {
-            width: calc(100% - 60px);
+            width: 100%;
+            padding: 0 30px;
           }
 
           .standard-heading h2 {
@@ -372,7 +439,7 @@ function StandardSection() {
           }
 
           .standard-card {
-            min-height: 175px;
+            min-height: 200px;
           }
 
         }
@@ -384,11 +451,13 @@ function StandardSection() {
         @media (max-width: 600px) {
 
           .standard-section {
-            padding: 55px 0 70px;
+            min-height: auto;
+            padding: 70px 0 85px;
           }
 
           .standard-container {
-            width: calc(100% - 30px);
+            width: 100%;
+            padding: 0 15px;
           }
 
           .standard-heading {
@@ -425,9 +494,9 @@ function StandardSection() {
 
           .standard-card {
             width: 100%;
-            min-height: 175px;
+            min-height: 190px;
 
-            padding: 25px 18px;
+            padding: 30px 20px;
           }
 
           .card-number {
@@ -457,7 +526,8 @@ function StandardSection() {
         @media (max-width: 380px) {
 
           .standard-container {
-            width: calc(100% - 28px);
+            width: 100%;
+            padding: 0 14px;
           }
 
           .standard-heading h2 {
