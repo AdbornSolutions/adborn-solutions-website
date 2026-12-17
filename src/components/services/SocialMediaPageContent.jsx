@@ -30,3 +30,4 @@ function SocialMediaPageContent() {
 }
 
 export default SocialMediaPageContent;
+    

@@ -126,6 +126,7 @@ function StandardSection() {
 
         .standard-section {
           width: 100vw;
+          max-width: 100vw;
           margin-left: calc(50% - 50vw);
           background: #000000;
           color: #ffffff;
@@ -135,6 +136,7 @@ function StandardSection() {
 
           position: relative;
           overflow: hidden;
+          overflow-x: clip;
           box-sizing: border-box;
         }
 
