@@ -86,7 +86,7 @@ function StandardSection() {
 
         .why-container {
           width: 100%;
-          max-width: 1000px;
+          padding-inline: clamp(12px, 2vw, 32px);
           margin: 0 auto;
         }
 
@@ -351,10 +351,6 @@ function StandardSection() {
         ========================= */
 
         @media (max-width: 900px) {
-
-          .why-container {
-            max-width: 90%;
-          }
 
           .why-cards {
             height: auto;
