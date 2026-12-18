@@ -102,6 +102,37 @@ html[data-scroll-reveal-enabled="true"]
   padding-block: var(--cta-space-top-desktop) var(--cta-space-bottom-desktop);
 }
 
+@media (min-width: 1440px) {
+  .home-page > main {
+    --home-section-scale: 1.08;
+  }
+
+  /* Keep the fixed quotation dialog at its normal size. */
+  .home-page > main > section:not(.pricing-section),
+  .home-page > main > .pricing-section > .pricing-container {
+    zoom: var(--home-section-scale);
+  }
+
+  /* Use the available width instead of scaling the 100vw breakout. */
+  .home-page > main > .standard-section {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-page > main {
+    --home-section-scale: 1.15;
+  }
+}
+
+@media (min-width: 1920px) {
+  .home-page > main {
+    --home-section-scale: 1.25;
+  }
+}
+
 @media (max-width: 1000px) {
   .site-container {
     width: calc(100% - (var(--layout-gutter-tablet) * 2));
