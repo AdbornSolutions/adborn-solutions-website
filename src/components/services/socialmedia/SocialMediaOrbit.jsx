@@ -514,6 +514,17 @@ const CSS = `
   transform: translate(-50%,0);
 }
 
+@media (min-width: 1101px) {
+  /* Size the hero row to the orbit and its glow instead of a full viewport. */
+  .social-media-animation .smo-root--full {
+    min-height: 0;
+  }
+
+  .social-media-animation .smo-root--full .smo-stage {
+    margin-block: calc((${OVERSCAN} - 1) * 50%);
+  }
+}
+
 /* MOBILE SIZE */
 @media(max-width:600px) {
   /* REMOVE EXTRA TOP AND BOTTOM SPACE */
