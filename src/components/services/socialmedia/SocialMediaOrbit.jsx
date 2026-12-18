@@ -389,6 +389,7 @@ function makeSprite(p, unit, dpr) {
 const CSS = `
 .smo-root {
   position: relative;
+  min-width: 0;
   width: 100%;
   display: flex;
   align-items: center;
@@ -413,6 +414,9 @@ const CSS = `
 .smo-stage {
   position: relative;
   aspect-ratio: 1 / 1;
+  /* Keep the entire canvas, including its glow, inside the hero column. */
+  max-width: calc(100% / ${OVERSCAN});
+  width: min(82vw, 82vh, 640px);
   width: min(82vw, 82svh, 640px);
   flex: none;
 }
@@ -512,10 +516,6 @@ const CSS = `
 
 /* MOBILE SIZE */
 @media(max-width:600px) {
-  .smo-stage {
-    width: min(84vw, 84svh, 420px);
-  }
-
   /* REMOVE EXTRA TOP AND BOTTOM SPACE */
   .smo-root--full {
     min-height: 0;
@@ -530,8 +530,9 @@ const CSS = `
   }
 
   .smo-stage {
-    width: min(78vw, 340px);
-    margin: 0 auto;
+    width: min(78vw, 82vh, 340px);
+    width: min(78vw, 82svh, 340px);
+    margin: calc((${OVERSCAN} - 1) * 50%) auto;
   }
 }
 
@@ -648,6 +649,54 @@ export default function SocialMediaOrbit({
     let sprites = null;
     let visible = true;
 
+    const stage = canvas.parentElement;
+    const offsets = particles.map(() => ({ x: 0, y: 0 }));
+    let pointer = null;
+
+    let releaseTimer;
+
+    const updatePosition = (event) => {
+      clearTimeout(releaseTimer);
+      const rect = stage.getBoundingClientRect();
+      pointer = {
+        x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
+        y: ((event.clientY - rect.top) / rect.height - 0.5) * 2,
+      };
+    };
+
+    const clearPointer = () => {
+      clearTimeout(releaseTimer);
+      pointer = null;
+    };
+
+    const trackPointer = (event) => {
+      if (event.pointerType !== "touch") updatePosition(event);
+    };
+
+    const leavePointer = (event) => {
+      if (event.pointerType !== "touch") clearPointer();
+    };
+
+    // Passive touch events keep following the finger during native scrolling.
+    const trackTouch = (event) => {
+      if (event.targetTouches.length) {
+        updatePosition(event.targetTouches[0]);
+      } else {
+        // Let a quick tap move the balls before they ease back.
+        releaseTimer = setTimeout(clearPointer, 140);
+      }
+    };
+
+    stage.addEventListener("touchstart", trackTouch, { passive: true });
+    stage.addEventListener("touchmove", trackTouch, { passive: true });
+    stage.addEventListener("touchend", trackTouch, { passive: true });
+    stage.addEventListener("touchcancel", clearPointer, { passive: true });
+
+    stage.addEventListener("pointermove", trackPointer);
+    stage.addEventListener("pointerleave", leavePointer);
+    stage.addEventListener("pointercancel", leavePointer);
+    window.addEventListener("blur", clearPointer);
+
     const resize = () => {
       cssW = canvas.clientWidth;
       cssH = canvas.clientHeight;
@@ -670,34 +719,47 @@ export default function SocialMediaOrbit({
       draw();
     };
 
-    const draw = () => {
+    const draw = (dt = 0) => {
       ctx.clearRect(0, 0, cssW, cssH);
 
       const cx = cssW / 2;
       const cy = cssH / 2;
       const spin = -ORBIT_SPEED * t;
+      const ease = 1 - Math.exp(-dt * (pointer ? 18 : 7));
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
         const ang = p.phi + spin;
 
-        const x =
-          cx +
-          (
-            Math.cos(ang) * p.a +
-            Math.cos(p.w * t + p.p1) * p.amp
-          ) * unit;
+        const orbitX = Math.cos(ang) * p.a + Math.cos(p.w * t + p.p1) * p.amp;
+        const orbitY = Math.sin(ang) * p.a +
+          Math.sin(p.w * p.ratio * t + p.p2) * p.amp * p.ratio;
 
-        const y =
-          cy +
-          (
-            Math.sin(ang) * p.a +
-            Math.sin(p.w * p.ratio * t + p.p2) *
-              p.amp *
-              p.ratio
-          ) * unit;
+        // Keep the orbit intact and ease only the cursor displacement.
+        const offset = offsets[i];
+        let targetX = 0;
+        let targetY = 0;
+        if (pointer) {
+          const dx = orbitX - pointer.x;
+          const dy = orbitY - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          const reach = 0.29 + p.r;
+          if (distance < reach) {
+            const push = (reach - distance) * (reduceMotion ? 0.35 : 0.9);
+            targetX = push * (distance ? dx / distance : Math.cos(ang));
+            targetY = push * (distance ? dy / distance : Math.sin(ang));
+          }
+        }
 
+        offset.x += (targetX - offset.x) * ease;
+        offset.y += (targetY - offset.y) * ease;
+        const px = orbitX + offset.x;
+        const py = orbitY + offset.y;
+        const limit = 1 - p.r;
+        const scale = limit / Math.max(limit, Math.hypot(px, py));
+        const x = cx + px * scale * unit;
+        const y = cy + py * scale * unit;
         const r = p.r * unit;
 
         if (sprites) {
@@ -750,7 +812,7 @@ export default function SocialMediaOrbit({
       last = now;
       t += dt * rate;
 
-      draw();
+      draw(dt);
 
       raf = requestAnimationFrame(frame);
     };
@@ -789,6 +851,15 @@ export default function SocialMediaOrbit({
       stop();
       ro.disconnect();
       io.disconnect();
+      clearTimeout(releaseTimer);
+      stage.removeEventListener("touchstart", trackTouch);
+      stage.removeEventListener("touchmove", trackTouch);
+      stage.removeEventListener("touchend", trackTouch);
+      stage.removeEventListener("touchcancel", clearPointer);
+      stage.removeEventListener("pointermove", trackPointer);
+      stage.removeEventListener("pointerleave", leavePointer);
+      stage.removeEventListener("pointercancel", leavePointer);
+      window.removeEventListener("blur", clearPointer);
 
       document.removeEventListener(
         "visibilitychange",
