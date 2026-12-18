@@ -161,11 +161,10 @@ function MarketingServicesSection() {
 
         .marketing-services-container {
           width: 100%;
-          max-width: 970px;
 
           margin: 0 auto;
 
-          padding: 0 20px;
+          padding-inline: clamp(18px, 3vw, 48px);
 
           box-sizing: border-box;
         }
@@ -235,6 +234,8 @@ function MarketingServicesSection() {
           column-gap: 36px;
 
           width: 100%;
+          max-width: 1020px;
+          margin-inline: auto;
         }
 
 
@@ -432,10 +433,6 @@ function MarketingServicesSection() {
 
         @media (max-width: 900px) {
 
-          .marketing-services-container {
-            max-width: 850px;
-          }
-
           .marketing-services-heading {
             font-size: 27px;
           }
@@ -476,12 +473,6 @@ function MarketingServicesSection() {
 
           .marketing-services-section {
             padding: 30px 0 55px;
-          }
-
-
-          .marketing-services-container {
-            padding-left: 22px;
-            padding-right: 22px;
           }
 
 
@@ -572,12 +563,6 @@ function MarketingServicesSection() {
         ========================================== */
 
         @media (max-width: 400px) {
-
-          .marketing-services-container {
-            padding-left: 16px;
-            padding-right: 16px;
-          }
-
 
           .marketing-services-heading {
             font-size: 21px;
