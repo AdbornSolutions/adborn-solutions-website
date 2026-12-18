@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import digitalIcon from "../../assets/images/services/digital.png";
 import developmentIcon from "../../assets/images/services/development.png";
 import designIcon from "../../assets/images/services/design.png";
@@ -91,48 +90,31 @@ function ServicesSection() {
     },
   ];
 
-  // Starting position
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [{ currentIndex, direction }, setSlide] = useState({
+    currentIndex: 0,
+    direction: 0,
+  });
+  const count = services.length;
 
-  // Number of cards visible
-  const visibleCards = 2;
+  function move(step) {
+    setSlide(({ currentIndex }) => ({
+      currentIndex: (currentIndex + step + count) % count,
+      direction: step,
+    }));
+  }
 
-  // Infinite auto sliding
+  // Give each manually selected card a full interval before autoplay resumes.
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => {
-        if (prev >= services.length - visibleCards) {
-          return 0;
-        }
-
-        return prev + 1;
-      });
+    const timer = setTimeout(() => {
+      setSlide({ currentIndex: (currentIndex + 1) % count, direction: 1 });
     }, 4000);
+    return () => clearTimeout(timer);
+  }, [currentIndex, count]);
 
-    return () => clearInterval(interval);
-  }, [services.length]);
-
-  // Previous
-  const handlePrev = () => {
-    setCurrentIndex((prev) => {
-      if (prev === 0) {
-        return services.length - visibleCards;
-      }
-
-      return prev - 1;
-    });
-  };
-
-  // Next
-  const handleNext = () => {
-    setCurrentIndex((prev) => {
-      if (prev >= services.length - visibleCards) {
-        return 0;
-      }
-
-      return prev + 1;
-    });
-  };
+  // Keep the previous card offscreen so both directions wrap by one slot.
+  const slides = services.map((_, slot) =>
+    services[(currentIndex + slot - 1 + count) % count]
+  );
 
   return (
     <section className="services-section">
@@ -154,31 +136,29 @@ function ServicesSection() {
 
         <p className="services-intro">
           SOCIAL MEDIA. SEO. PAID MEDIA. PAID SOCIAL. INFLUENCER MARKETING,
-          EMAIL MARKETING, PR, VIDEO
+          EMAIL MARKETING, PR, VIDEO{" "}
           <br />
 
           PRODUCTION, VIDEO MARKETING, BRANDING, COMMUNITY MANAGEMENT,
-          WEBSITE DEVELOPMENT
+          WEBSITE DEVELOPMENT,{" "}
           <br />
 
-          , LEAD GENERATION, MOBILE APP DEVELOPMENT, PODCAST SHOOT, UI/UX DESIGN.
+          LEAD GENERATION, MOBILE APP DEVELOPMENT, PODCAST SHOOT, UI/UX DESIGN.
         </p>
 
         {/* =========================
             SLIDER
         ========================= */}
 
-        <div className="services-slider-wrapper">
+        <div className="services-slider-wrapper" data-scroll-reveal-ignore>
 
           <div
+            key={currentIndex}
             className="services-slider"
-            style={{
-              transform: `translateX(-${currentIndex * 50}%)`,
-            }}
+            data-direction={direction}
           >
-
-            {services.map((service, index) => (
-              <div className="service-slide" key={index}>
+            {slides.map((service) => (
+              <div className="service-slide" key={service.title}>
 
                 <div className="service-card">
 
@@ -241,7 +221,7 @@ function ServicesSection() {
           <button
             type="button"
             className="service-arrow"
-            onClick={handlePrev}
+            onClick={() => move(-1)}
             aria-label="Previous services"
           >
             ←
@@ -250,7 +230,7 @@ function ServicesSection() {
           <button
             type="button"
             className="service-arrow"
-            onClick={handleNext}
+            onClick={() => move(1)}
             aria-label="Next services"
           >
             →
@@ -362,33 +342,32 @@ function ServicesSection() {
         ========================================= */
 
         .services-slider {
+          --slide-width: 50%;
           display: flex;
-
           width: 100%;
-
-          transition:
-            transform 0.7s cubic-bezier(
-              0.22,
-              0.61,
-              0.36,
-              1
-            );
-
-          will-change: transform;
+          transform: translateX(calc(-1 * var(--slide-width)));
         }
 
+        .services-slider[data-direction="1"] {
+          animation: homeServicesNext 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
 
-        /* =========================================
-           EACH SLIDE
-        ========================================= */
+        .services-slider[data-direction="-1"] {
+          animation: homeServicesPrev 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        @keyframes homeServicesNext {
+          from { transform: translateX(0); }
+        }
+
+        @keyframes homeServicesPrev {
+          from { transform: translateX(calc(-2 * var(--slide-width))); }
+        }
 
         .service-slide {
-          flex: 0 0 50%;
-
-          width: 50%;
-
+          flex: 0 0 var(--slide-width);
+          min-width: 0;
           box-sizing: border-box;
-
           padding: 0 8px;
         }
 
@@ -402,7 +381,8 @@ function ServicesSection() {
 
           width: 100%;
 
-          height: 203px;
+          height: 100%;
+          min-height: 203px;
 
           background: #1b1b1b;
 
@@ -591,15 +571,15 @@ function ServicesSection() {
 
 
         .service-arrow {
-          width: 25px;
+          width: 44px;
 
-          height: 25px;
+          height: 44px;
 
           padding: 0;
 
           border: none;
 
-          outline: none;
+          outline-offset: 3px;
 
           background: transparent;
 
@@ -655,7 +635,7 @@ function ServicesSection() {
           }
 
           .service-card {
-            height: 210px;
+            min-height: 210px;
 
             padding: 15px;
           }
@@ -682,6 +662,20 @@ function ServicesSection() {
         /* =========================================
            MOBILE
         ========================================= */
+
+        @media (max-width: 760px) {
+          .services-slider {
+            --slide-width: 100%;
+          }
+
+          .service-slide {
+            padding-inline: 10px;
+          }
+
+          .services-intro br {
+            display: none;
+          }
+        }
 
         @media (max-width: 600px) {
 
@@ -720,20 +714,7 @@ function ServicesSection() {
           }
 
 
-          /* One card on mobile */
-
-          .service-slide {
-            flex: 0 0 100%;
-
-            width: 100%;
-
-            padding: 0;
-          }
-
-
           .service-card {
-            height: auto;
-
             min-height: 220px;
 
             border-radius: 18px;
@@ -743,37 +724,41 @@ function ServicesSection() {
 
 
           .service-card-content {
-            width: calc(100% - 75px);
+            width: 100%;
           }
 
 
           .service-title {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding-right: 56px;
             font-size: 21px;
-
             line-height: 1.2;
           }
 
 
           .service-description {
-            font-size: 11px;
+            font-size: 13px;
 
             line-height: 1.45;
           }
 
 
           .service-icon-wrapper {
-            width: 65px;
-
-            height: 65px;
-
-            min-width: 65px;
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            min-width: 0;
           }
 
 
           .service-icon {
-            width: 65px;
-
-            height: 65px;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
           }
 
 
@@ -785,9 +770,9 @@ function ServicesSection() {
 
 
           .service-tag {
-            font-size: 8px;
+            font-size: 10px;
 
-            min-height: 20px;
+            min-height: 22px;
 
             padding: 4px 6px;
           }
